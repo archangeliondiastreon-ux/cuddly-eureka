@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ Desktop (Avalonia)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/DefiArbApp.Desktop/bin/Debug/net10.0/DefiArbApp.Desktop.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/DefiArbApp.Desktop",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "▶ Trader CLI",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/DefiArbApp.Trader/bin/Debug/net10.0/DefiArbApp.Trader.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/DefiArbApp.Trader",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

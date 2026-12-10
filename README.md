@@ -216,6 +216,20 @@ En el head de iOS (`src/DefiArbApp.iOS/AppleAdsService.cs`) se registra **SKAdNe
 - **Arbitraje multi-DEX en `SmartMaster.sol`**: `setDexRegistry(...)` + `startArbMultiDexPancakeV3` / `startArbMultiDexAaveV3` ejecutan la pata A en un DEX y la pata B en otro (routers resueltos on-chain con `getV2Router`), todo atómico, sin capital propio, con comisión en REYNA, reparto 50/20/30 y modo sostenibilidad ON (sin retiros a privados). Evento `ArbExecutedMultiDex`.
 - **Catálogos**: `config/dexs.example.json` (DEX + lenders por chain, direcciones oficiales verificadas) y `config/networks.example.json` (redes EVM). Comandos CLI: `trader dexs [chainId]` y `trader networks`. Settings: `DexRegistryAddress`, `ChainRegistryAddress`, `DexCatalogPath`, `NetworkCatalogPath`. Detalle: `docs/multi-dex-multi-chain.md`.
 
+## Abrir en VS Code
+
+1. Abrí la carpeta raíz del proyecto en VS Code: **File → Open Folder → `defi-arb-app`**.
+2. VS Code va a sugerir las extensiones recomendadas (`.vscode/extensions.json`): **C# Dev Kit** y **C#** de Microsoft. Instalalas.
+3. La solución por defecto ya quedó seteada: **`DeFiArbApp.sln`** (`.vscode/settings.json` → `dotnet.defaultSolution`).
+4. Atajos listos:
+   - **F5** corre la app Desktop (Avalonia) o el Trader CLI según la configuración elegida en `.vscode/launch.json`.
+   - **Ctrl+Shift+B** compila toda la solución (tarea `build`).
+   - **Terminal → Run Task → test** corre los tests de `src/DefiArbApp.Tests`.
+   - **Terminal → Run Task → run-trader** abre el CLI master (`trader help`).
+   - **Terminal → Run Task → watch-desktop** hace hot reload del Desktop.
+5. Requisitos: **.NET 10 SDK** instalado (`dotnet --version` debe mostrar 10.x). En Linux/macOS, `dotnet run --project src/DefiArbApp.Desktop` levanta la ventana Avalonia; Android/iOS requieren los workloads `android`/`ios` (`dotnet workload install android ios`) y para iOS se compila desde macOS.
+6. Antes de tocar contratos: arrancá siempre en **BSC testnet 97** con `AutoExecute = false`.
+
 ## Configuración
 
 Todo se guarda en `settings.json` (carpeta de datos locales), salvo la clave privada que va cifrada aparte:

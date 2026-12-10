@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["build", "${workspaceFolder}/DeFiArbApp.sln", "-v", "minimal"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["test", "${workspaceFolder}/src/DefiArbApp.Tests/DefiArbApp.Tests.csproj"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile",
+      "dependsOn": ["build"]
+    },
+    {
+      "label": "run-desktop",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run", "--project", "${workspaceFolder}/src/DefiArbApp.Desktop", "-c", "Debug"],
+      "group": "build",
+      "problemMatcher": "$msCompile",
+      "dependsOn": ["build"]
+    },
+    {
+      "label": "run-trader",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run", "--project", "${workspaceFolder}/src/DefiArbApp.Trader", "-c", "Debug", "--", "help"],
+      "group": "build",
+      "problemMatcher": "$msCompile",
+      "dependsOn": ["build"]
+    },
+    {
+      "label": "watch-desktop",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["watch", "run", "--project", "${workspaceFolder}/src/DefiArbApp.Desktop"],
+      "group": "build",
+      "isBackground": true,
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
