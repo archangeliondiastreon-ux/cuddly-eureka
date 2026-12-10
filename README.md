@@ -216,6 +216,13 @@ En el head de iOS (`src/DefiArbApp.iOS/AppleAdsService.cs`) se registra **SKAdNe
 - **Arbitraje multi-DEX en `SmartMaster.sol`**: `setDexRegistry(...)` + `startArbMultiDexPancakeV3` / `startArbMultiDexAaveV3` ejecutan la pata A en un DEX y la pata B en otro (routers resueltos on-chain con `getV2Router`), todo atómico, sin capital propio, con comisión en REYNA, reparto 50/20/30 y modo sostenibilidad ON (sin retiros a privados). Evento `ArbExecutedMultiDex`.
 - **Catálogos**: `config/dexs.example.json` (DEX + lenders por chain, direcciones oficiales verificadas) y `config/networks.example.json` (redes EVM). Comandos CLI: `trader dexs [chainId]` y `trader networks`. Settings: `DexRegistryAddress`, `ChainRegistryAddress`, `DexCatalogPath`, `NetworkCatalogPath`. Detalle: `docs/multi-dex-multi-chain.md`.
 
+## Lanzar con un solo comando
+
+- **Linux/macOS**: `./scripts/run.sh` (lanza la app Desktop) · `./scripts/run.sh trader` (CLI master) · `./scripts/run.sh test` (tests) · `./scripts/run.sh build` (solo compila).
+- **Windows (PowerShell)**: `.\scripts\run.ps1` · `.\scripts\run.ps1 trader` · `.\scripts\run.ps1 test` · `.\scripts\run.ps1 build`.
+
+Requiere .NET 10 SDK instalado. Recordá tener `settings.json` (copiado de `settings.example.json`) con `ChainId: 97` (BSC testnet) y `AutoExecute: false` antes de operar.
+
 ## Abrir en VS Code
 
 1. Abrí la carpeta raíz del proyecto en VS Code: **File → Open Folder → `defi-arb-app`**.
