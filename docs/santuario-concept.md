@@ -64,23 +64,24 @@ Cada listing debe adjuntar su "paper" (ficha técnica pública + documentación 
 4. **Comprobantes de la operación**: factura electrónica, comprobante de entrega o de servicio prestado, y en la parte on-chain el tx hash verificable.
 5. **Registro de auditoría**: cada cambio de la ficha queda versionado; nada se borra, se tacha con traza.
 
-### 4.1 KYC biométrico con minimización de datos: el cliente deja SOLO la huella, el vendedor KYC completo
+### 4.1 KYC con documento y minimización de datos: el cliente deja SOLO el DNI, el vendedor KYC completo
 
-Diseño de privacidad por defecto (detalle completo en [`docs/kyc-biometria-minimizacion.md`](./kyc-biometria-minimizacion.md)):
+**Sin biometría**: no se usa huella dactilar ni reconocimiento facial. El cliente se verifica solo con su **documento (DNI argentino)**. Diseño de privacidad por defecto (detalle completo en [`docs/kyc-documento-minimizacion.md`](./kyc-documento-minimizacion.md)):
 
 | Rol | Datos que deja | Detalle |
 |-----|----------------|---------|
-| **Cliente (comprador)** | **Solo la huella dactilar**, y nada más | No foto de DNI, no selfie, no domicilio, no teléfono. La huella se captura on-device y queda como **template biométrico cifrado en el dispositivo** (Android Keystore / iOS Secure Enclave); el servidor recibe solo un **hash/commitment no reversible** para unicidad de cuenta y para vincular una denuncia penal si hay fraude. Dato **disociado**: la plataforma no puede identificar al cliente salvo que reidentificarlo exija medidas desproporcionadas (Res. AAIP 4/2019). |
+| **Cliente (comprador)** | **Solo el documento (DNI)**, y nada más | No selfie, no domicilio, no teléfono, no datos biométricos. La imagen del DNI se procesa on-device (OCR) y **se descarta**; en el servidor queda solo un **hash no reversible del número de documento** + estado "verificado" + fecha. Dato disociado: la plataforma no puede identificar al cliente salvo que reidentificarlo exija medidas desproporcionadas (Res. AAIP 4/2019). |
 | **Vendedor** | **KYC completo** | Identidad, CUIT/CUIL, domicilio, CBU, matrícula verificada cuando la categoría lo exige, garantía real registrada por 1 año (sección 6) y listing papers (sección 4). |
 
-Reglas duras del KYC biométrico del cliente:
+Reglas duras del KYC con documento del cliente:
 
-1. **Nunca se guarda la imagen cruda de la huella.** Solo el template matemático, generado y cifrado on-device (AES-256-GCM); el template no sale del dispositivo salvo para una comparación 1:1 durante el alta.
-2. **En el servidor solo queda el hash** (no reversible) + metadatos mínimos (fecha de alta, versión del template). Sin ese hash no hay forma de reconstruir la huella.
-3. **Consentimiento libre, expreso e informado** (Ley 25.326 art. 5), por escrito o firma digital con traza de versión; la biometría se trata como **dato sensible** (art. 7 y Res. AAIP 4/2019: identifica unívocamente), por eso nadie puede ser obligado a darla: el alta con huella es opcional para compras chicas (basta email verificado con código de 9 dígitos) y se exige solo para montos grandes o paraameritar una denuncia.
-4. **Registro de la base de datos ante la AAIP** (Ley 25.326 arts. 21 y 24) y medidas de seguridad según Res. AAIP 47/2018.
-5. **Conservación atada a la finalidad** y derechos del titular (acceso, rectificación, supresión, hábeas data art. 43 CN): el cliente puede pedir la baja y el hash se elimina.
-6. El vendedor, al ser KYC completo, es el único actor fully identificable ante un juez; el cliente queda seudónimo salvo delito grave, que se ventila por denuncia penal con evidencia on-chain, no con datos biométricos.
+1. **Sin biometría**: no se captura ni almacena huella, rostro ni ningún dato biométrico (Res. AAIP 4/2019 trata la biometría como dato sensible; acá directamente no se usa).
+2. **Nunca se guarda la imagen del DNI.** Se lee on-device (foto o chip NFC del DNI cuando esté disponible), se extraen los datos con OCR local y la imagen se destruye; no hay base de datos de fotos de documentos.
+3. **En el servidor solo queda el hash** (no reversible) del número de documento + metadatos mínimos (tipo de documento, estado verificado, fecha de alta, versión del consentimiento). Sin ese hash no hay forma de reconstruir el DNI.
+4. **Consentimiento libre, expreso e informado** (Ley 25.326 art. 5), por escrito o firma digital con traza de versión; el alta con documento es opcional para compras chicas (basta email verificado con código de 9 dígitos) y se exige solo para montos grandes o paraameritar una denuncia.
+5. **Registro de la base de datos ante la AAIP** (Ley 25.326 arts. 21 y 24) y medidas de seguridad según Res. AAIP 47/2018.
+6. **Conservación atada a la finalidad** y derechos del titular (acceso, rectificación, supresión, hábeas data art. 43 CN): el cliente puede pedir la baja y el hash se elimina.
+7. El vendedor, al ser KYC completo, es el único actor fully identificable ante un juez; el cliente queda seudónimo salvo delito grave, que se ventila por denuncia penal con evidencia on-chain, no con datos de identidad.
 
 ## 5. Modelo de negocio (estilo Mercado Libre / Alibaba)
 

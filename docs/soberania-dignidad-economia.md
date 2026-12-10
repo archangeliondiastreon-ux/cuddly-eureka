@@ -25,7 +25,7 @@ El episodio que sí tocó el ahorro fue el **corralito y la pesificación forzad
 1. **Auto-custodia (no custodial)**: tus claves privadas nunca salen de tu dispositivo (vault AES-256-GCM + ML-KEM-768, clave derivada de tu contraseña maestra con PBKDF2). Ningún servidor puede mover tus fondos.
 2. **Fideicomiso bankruptcy-remote** para SANT: el metal físico queda fuera de la masa concursal del emisor ante quiebra.
 3. **Ejecución solo judicial**: cualquier garantía (real registrada, escrow, fianza) se ejecuta únicamente por sentencia fundada en ley (art. 17 CN); la plataforma nunca confisca por sí misma.
-4. **Datos mínimos**: KYC del cliente = solo huella (template on-device, hash no reversible en servidor); hábeas data art. 43 CN.
+4. **Datos mínimos**: KYC del cliente = solo documento DNI, sin biometría (imagen descartada tras procesar on-device; en el servidor solo hash no reversible del número); hábeas data art. 43 CN.
 5. **Operación dentro de la ley**: cripto solo vía PSAV registrados ante la CNV (Ley 27.739 / RG 1058/2025) con prevención de lavado UIF; contratos auditados publicados con hash on-chain; arranque siempre en BSC testnet 97.
 6. **Diversificación multi-chain/multi-DEX**: nada depende de una sola red, un solo router o una sola jurisdiction on-chain.
 
