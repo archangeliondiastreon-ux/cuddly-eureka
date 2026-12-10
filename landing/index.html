@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>DeFi Arb App — Arbitraje local, privado y auditable</title>
+<meta name="description" content="App multiplataforma (Windows, Linux, macOS, Android, iOS) de arbitraje DeFi con flash loans, motor de trading local, vault de contratos con cifrado post-cuántico, cashbacks y suite legal."/>
+<style>
+  :root { --bg:#14141f; --panel:#1e1e2e; --panel2:#2a2a3e; --accent:#7c5cff; --accent2:#2e8b57; --warn:#b8860b; --text:#e8e8f0; --muted:#9a9ab0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  nav { position:sticky; top:0; background:rgba(20,20,31,.9); backdrop-filter:blur(8px); padding:14px 24px; display:flex; gap:18px; align-items:center; border-bottom:1px solid #2c2c40; flex-wrap:wrap; }
+  nav .logo { font-weight:800; font-size:18px; margin-right:auto; }
+  nav a { color:var(--muted); font-size:14px; }
+  .hero { padding:72px 24px; text-align:center; max-width:900px; margin:0 auto; }
+  .hero h1 { font-size:42px; line-height:1.15; margin-bottom:16px; }
+  .hero p { color:var(--muted); font-size:18px; margin-bottom:24px; }
+  .badge { display:inline-block; background:var(--panel2); border:1px solid #3a3a55; border-radius:999px; padding:4px 14px; font-size:12px; color:var(--muted); margin-bottom:18px; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 26px; border-radius:10px; font-weight:700; margin:4px; }
+  .cta.secondary { background:var(--panel2); border:1px solid #3a3a55; color:var(--text); }
+  section { max-width:1000px; margin:0 auto; padding:48px 24px; }
+  h2 { font-size:28px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid #2c2c40; border-radius:12px; padding:20px; }
+  .card h3 { margin-bottom:8px; font-size:17px; }
+  .card p { color:var(--muted); font-size:14px; }
+  .cashback { background:linear-gradient(135deg,#1e2b22,#1e1e2e); border:1px solid var(--accent2); border-radius:12px; padding:28px; }
+  .cashback h2 { color:#7fe0a8; }
+  .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .plan { background:var(--panel); border:1px solid #2c2c40; border-radius:12px; padding:18px; }
+  .plan h3 { margin-bottom:6px; }
+  .plan .price { font-size:22px; font-weight:700; margin-bottom:8px; }
+  .plan ul { margin:0; padding-left:18px; color:var(--muted); font-size:13px; }
+  .plan.elite { border:2px solid #ffd700; background:linear-gradient(135deg,#2b2410,#1e1e2e); box-shadow:0 0 24px rgba(255,215,0,.25); }
+  .plan.elite h3, .plan.elite .price { color:#ffd700; }
+  .soon { border:1px dashed var(--warn); border-radius:12px; padding:28px; background:rgba(184,134,11,.06); }
+  .soon h2 { color:#e8c766; }
+  .soon .tag { display:inline-block; background:var(--warn); color:#14141f; font-weight:800; font-size:12px; border-radius:6px; padding:3px 10px; margin-bottom:10px; }
+  .disclaimer { background:rgba(184,60,60,.08); border:1px solid #b83c3c; border-radius:12px; padding:20px; color:#f0c0c0; font-size:14px; }
+  ul { padding-left:20px; color:var(--muted); }
+  li { margin-bottom:6px; font-size:14px; }
+  footer { border-top:1px solid #2c2c40; padding:28px 24px; text-align:center; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">⚡ DeFi Arb App</span>
+  <a href="#features">Funciones</a>
+  <a href="#cashback">Cashback</a>
+  <a href="#productos">Productos</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#legal">Legal</a>
+  <a href="https://github.com/archangeliondiastreon-ux/defi-arb-app">GitHub</a>
+</nav>
+
+<div class="hero">
+  <span class="badge">Multiplataforma: Windows · Linux · macOS · Android · iOS</span>
+  <h1>Arbitraje DeFi local, privado y auditable</h1>
+  <p>Flash loans en PancakeSwap y Uniswap, motor de trading algorítmico corriendo en tu dispositivo (estilo Ollama: tus claves nunca salen de él), vault de contratos con cifrado post-cuántico y una suite legal transparente.</p>
+  <a class="cta" href="https://github.com/archangeliondiastreon-ux/defi-arb-app">⭐ Star en GitHub</a>
+  <a class="cta secondary" href="#legal">Leer términos y riesgos</a>
+</div>
+
+<section id="features">
+  <h2>Qué incluye</h2>
+  <div class="grid">
+    <div class="card"><h3>⚖️ Arbitraje atómico</h3><p>Contrato propio con flash loan: si no se puede devolver el préstamo, la transacción revierte entera. Empezá en testnet.</p></div>
+    <div class="card"><h3>🤖 Motor de trading local</h3><p>Estrategias de arbitraje, grid, DCA y momentum corriendo localmente. Modo paper por defecto; en vivo solo con tu contrato y AutoExecute.</p></div>
+    <div class="card"><h3>🔐 Login + 2FA opcional</h3><p>Contraseña maestra con AES-256-GCM, sign up con email (verificable) y teléfono opcionales, y Google Authenticator (TOTP) opcional. Sin KYC: la app es no custodial.</p></div>
+    <div class="card"><h3>🛡️ Vault PQC</h3><p>Contratos cifrados con criptografía post-cuántica híbrida (ML-KEM-768 + AES-256-GCM, FIPS 203) y firmados con ML-DSA-3 (FIPS 204).</p></div>
+    <div class="card"><h3>🤝 P2P con escrow</h3><p>Trading P2P on-chain con escrow no custodial (coming soon): el fiat va off-chain, la app nunca toca tus fondos.</p></div>
+    <div class="card"><h3>📜 Suite legal</h3><p>Términos, declaración de riesgos, privacidad y checklist de auditoría para Uniswap/PancakeSwap, todo público en el repo.</p></div>
+  </div>
+</section>
+
+<section id="cashback">
+  <div class="cashback">
+    <h2>💰 Cashback para usuarios</h2>
+    <p>Un porcentaje de los ingresos por publicidad de la app (por defecto <strong>20%</strong>, configurable) se acredita como <strong>cashback</strong> a los usuarios verificados (email verificado). Se registra en un ledger local y público del proyecto; el pago efectivo en REYNA o fiat es coming soon.</p>
+    <ul>
+      <li>Requisito: email verificado en la app (sin KYC, solo verificación de email).</li>
+      <li>2FA opcional con Google Authenticator para retiros y acciones sensibles.</li>
+      <li>Los patrocinados pagan fees y se muestran siempre con etiqueta "Patrocinado" y disclaimer de riesgo.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="planes">
+  <h2>👑 Planes de membresía (hasta Elite)</h2>
+  <p>Los planes dan <strong>beneficios del servicio</strong> (sin anuncios, más pares, noticias VIP, cashback extra, soporte): <strong>ninguno promete ganancias</strong>. El modo cero riesgo (paper) está disponible para todos.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">USD 0</div><ul><li>Escaneo básico, 1 par</li><li>Con anuncios no invasivos</li><li>Foro de riesgos (lectura)</li></ul></div>
+    <div class="plan"><h3>Pro</h3><div class="price">USD 9.99/mes</div><ul><li>Sin anuncios, hasta 10 pares</li><li>Noticias VIP: digest + feeds extra</li><li>Cashback extra +5%</li></ul></div>
+    <div class="plan"><h3>Prime</h3><div class="price">USD 14.99/mes</div><ul><li>Sin anuncios, hasta 20 pares</li><li>Alertas rápidas, cashback +8%</li><li>Foro de riesgos prioritario</li></ul></div>
+    <div class="plan"><h3>VIP</h3><div class="price">USD 29.99/mes</div><ul><li>Sin anuncios, pares ilimitados</li><li>Soporte 24/7, cashback +20%</li><li>Acceso anticipado a funciones</li></ul></div>
+    <div class="plan elite"><h3>👑 Elite</h3><div class="price">USD 49.99/mes</div><ul><li><strong>Todo lo anterior +</strong> insignia Elite dorada en app y foro</li><li>Cashback extra +30%, soporte &lt; 1h, onboarding 1:1</li><li>Digest VIP ampliado, beta access, drops early access</li></ul></div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="soon">
+    <span class="tag">COMING SOON</span>
+    <h2>🛕 Santuario — mercado de servicios holísticos y objetos etéricos</h2>
+    <p>Estamos diseñando <strong>Santuario</strong>, un <strong>mercado estilo Mercado Libre</strong> para <strong>servicios holísticos</strong> (reiki, meditación, tarot/astrología espiritual, retiros, coaching de bienestar no clínico) y <strong>objetos etéricos</strong>, incluidos <strong>terrenos etéricos espirituales</strong> publicados con el <strong>plano dimensional elegido</strong> declarado por cada vendedor como metadato de creencia. Diseño conceptual completo en <a href="https://github.com/archangeliondiastreon-ux/defi-arb-app/blob/main/docs/santuario-concept.md">docs/santuario-concept.md</a>.</p>
+    <p><strong>Sin magia negra y sin promesas paranormales:</strong> la referencia empírica pública es el <a href="https://www.cia.gov/readingroom/document/cia-rdp96-00791r000200180006-4">Proyecto Stargate desclasificado de la CIA (1995)</a>: el propio informe científico externo (AIR) concluyó que el fenómeno de visión remota no quedó demostrado, así que acá no se venden "poderes", se venden servicios y objetos con responsable, precio y términos declarados, sin promesas de salud ni efectos sobrenaturales.</p>
+    <p><strong>Solo gente seria, cero homescammers:</strong> KYC de vendedores, listing papers (documentación por publicación), verificación de matrícula para servicios de salud mental/emocional, escrow en todos los pagos, contrato de adhesión por publicación, prohibición de pagos por fuera de la plataforma, sistema de strikes/banneos y moderación anti-claims falsos, para que los estafadores no desligitimen el bienestar espiritual, mental, emocional, holístico y religioso. <strong>Aceptación obligatoria de los Términos y Condiciones anti-scammers/anti-fakers</strong> (checkbox trazable por publicación y por cuenta): 9 strikes = banneo definitivo + denuncia penal (el fraude grave se denuncia de inmediato). Odio o acoso por credo (o ausencia de credo): regla neutral para todos, ateos y creyentes por igual (art. 14 CN, Ley 23.592); la plataforma no impone multas, solo denuncia penal y sanciones contractuales.</p>
+    <p><strong>Trust del cliente con garantía patrimonial del vendedor por 1 año:</strong> fondo de compensación que reembolsa de inmediato al perjudicado, retención en escrow, fianza/seguro y una garantía real registrada (hipoteca/prenda sobre un bien declarado del vendedor, vigente 12 meses) que solo se ejecuta por vía judicial ante fraude comprobado; la plataforma no confisca bienes por sí misma. Cada comprador ve el trust profile público del vendedor antes de pagar.</p>
+    <p><strong>Negocio legítimo:</strong> habilitación comercial municipal, <strong>despensa</strong> habilitada si se venden consumibles, contrato legal marco (términos, compraventa con escrow, privacidad Ley 25.326, defensa del consumidor Ley 24.240) y, si se aceptan criptoactivos, solo vía PSAV registrados ante la CNV (Ley 27.739 / RG 1058/2025). Requiere dictamen legal antes de lanzar.</p>
+    <p><strong>Acceso:</strong> perfil verificado en la app (email verificado con número de seguridad de 9 dígitos) y, para operaciones grandes, 2FA activo. Pagos grandes opcionales via escrow on-chain con el token del ecosistema (coming soon). Anotate en la comunidad (Discord/Telegram) para recibir el aviso de lanzamiento.</p>
+  </div>
+</section>
+
+<section id="terrenos">
+  <div class="soon">
+    <span class="tag">COMING SOON</span>
+    <h2>🌿 Lista de terrenos etéricos espirituales</h2>
+    <p>Estos son los primeros <strong>terrenos etéricos</strong> que tendrán listing en Santuario. Cada uno declara su <strong>plano dimensional elegido</strong> como metadato de creencia del vendedor verificado: no es un hecho verificable y no se garantizan efectos sobrenaturales. Todas las compras van con escrow, fondo de compensación y garantía patrimonial del vendedor por 1 año.</p>
+    <ul>
+      <li>🌌 <strong>Terreno Akáshico del Santuario</strong> — plano: akáshico — vendedor verificado — desde 0.05 SANT — uso: retiros y ceremonias simbólicas.</li>
+      <li>🌗 <strong>Terreno Etérico Lunar</strong> — plano: etérico lunar — vendedor verificado — desde 0.03 SANT — uso: meditación y trabajo de sombra simbólico.</li>
+      <li>☀️ <strong>Terreno Solar Dorado</strong> — plano: solar/dorado — vendedor verificado — desde 0.10 SANT — uso: rituales de prosperidad simbólicos (sin promesas de riqueza).</li>
+      <li>🌑 <strong>Terreno Umbral</strong> — plano: umbral — vendedor verificado — desde 0.02 SANT — uso: protección del hogar simbólica (sin magia negra ni daño a terceros).</li>
+      <li>🌳 <strong>Terreno del Bosque Ancestral</strong> — plano: telúrico — vendedor verificado — desde 0.04 SANT — uso: reconexión con la naturaleza simbólica.</li>
+    </ul>
+    <p>¿Tenés un terreno etérico para listar? Postulate como vendedor verificado (KYC + garantía patrimonial registrada por 1 año + listing paper). Solo gente seria, cero homescammers.</p>
+  </div>
+</section>
+
+<section id="santo">
+  <div class="soon">
+    <span class="tag">COMING SOON</span>
+    <h2>🪙 Receptáculo Santo (SANT) — respaldado 1:1 en metales finos</h2>
+    <p>Estamos diseñando el <strong>receptáculo santo</strong>: un token respaldado 1:1 por <strong>oro/plata físicos</strong> en custodia asignada (allocated) dentro de un fideicomiso bankruptcy-remote, con emisión solo contra depósito verificado, <strong>redención a la par por metal físico</strong>, auditorías trimestrales y <strong>prueba de reservas on-chain</strong>. Contrato borrador pionero: <a href="https://github.com/archangeliondiastreon-ux/defi-arb-app/blob/main/contracts/SantoReceptacle.sol">contracts/SantoReceptacle.sol</a>; concepto y legalidad en <a href="https://github.com/archangeliondiastreon-ux/defi-arb-app/blob/main/docs/santo-metales-finos-concept.md">docs/santo-metales-finos-concept.md</a>.</p>
+    <p><strong>Honestidad primero:</strong> el nombre "Santo" es simbología religiosa, no respaldo sobrenatural; el respaldo es solo el metal auditado. Nadie puede garantizarte ganancias ni resultados: lo que garantizamos son <strong>procesos</strong> (escrow, fondo de compensación, garantía patrimonial del vendedor por 1 año, redención a la par, prueba de reservas). Requiere registro PSAV ante la CNV (Ley 27.739 / RG 1058/2025) y dictamen legal antes de lanzar; en la UE sería un ART/EMT bajo MiCA.</p>
+    <p>Sobre por qué los países invirtieron en investigación psíquica: el registro desclasificado muestra que Stargate costó unos USD 20 millones en 20 años (no cientos de miles de millones) y su propia revisión científica (AIR, 1995) no demostró el fenómeno; la inversión vino del miedo asimétrico de la Guerra Fría, no de pruebas. Por eso acá el respaldo es metal verificable, no afirmaciones paranormales. Los testimonios de videntes en informes de la CIA/KGB/China se citan como anécdotas históricas, nunca como prueba.</p>
+    <p><strong>Dos capas bien claras:</strong> "tangibilizar" el oro en el plano metadimensional es simbología (metadato de creencia, no ejecutable ante un juez); lo que respalda y se ejecuta es el metal físico en el fideicomiso bankruptcy-remote, que en caso de quiebra del emisor no entra en la masa concursal. "Declarar tu soberanía" acá significa: contratos firmados + PSAV + trust, no teorías sovereign-citizen (los tribunales las rechazan).</p>
+    <p><strong>Solo gente seria para comprar y vender:</strong> vendedores con KYC + garantía patrimonial registrada por 1 año; compradores con email verificado (código de 9 dígitos) y 2FA para montos grandes. Habrá un <strong>lugar privado del santuario</strong> (físico y digital, acceso solo con invitación y verificación) sin acceso a magia negra o dañina. Todos los contratos smart y legales auditados se publican en el repo con su hash asentado on-chain, verificables en línea.</p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <h2>Roadmap</h2>
+  <ul>
+    <li>✅ Arbitraje con flash loan (PancakeSwap), motor local, login + 2FA, vault PQC, suite legal, cashbacks.</li>
+    <li>🔜 P2P con escrow on-chain (celular y tableta), exchangers integrados (Binance, Bybit, OKX, Coinbase, Kraken).</li>
+    <li>🔜 Token REYNA (publicidad) y concepto Reynas (fiat 1:1 con reservas verificables, sujeto a licencias).</li>
+    <li>🔜 Santuario: mercado de servicios holísticos y objetos etéricos / terrenos etéricos (solo gente seria, KYC + escrow + contrato legal; ver docs/santuario-concept.md).</li>
+    <li>🔜 Lista de terrenos etéricos espirituales en la landing (plano dimensional declarado como creencia, escrow + garantía 1 año).</li>
+    <li>🔜 Receptáculo Santo (SANT) respaldado 1:1 en metales finos: contrato borrador SantoReceptacle.sol + PSAV CNV + dictamen legal (ver docs/santo-metales-finos-concept.md).</li>
+  </ul>
+</section>
+
+<section id="legal">
+  <h2>Legal</h2>
+  <div class="disclaimer">
+    <strong>Aviso de riesgo:</strong> los criptoactivos son volátiles y de alto riesgo; podés perder todo el capital. Ningún token del ecosistema (REYNA/Reynas) promete retorno. Nada de esta página es asesoramiento financiero, legal ni espiritual. DYOR.<br/><br/>
+    Documentos completos en el repo: <a href="https://github.com/archangeliondiastreon-ux/defi-arb-app/tree/main/docs/legal">docs/legal</a> (términos de servicio, declaración de riesgos, privacidad, checklist de auditoría Uniswap/PancakeSwap). En Argentina, los PSAV deben registrarse ante la CNV (Ley 27.739, RG 1058/2025).
+  </div>
+</section>
+
+<footer>
+  DeFi Arb App · open source · tus claves, tu riesgo · © [AÑO] [NOMBRE DEL PROYECTO]
+</footer>
+
+</body>
+</html>

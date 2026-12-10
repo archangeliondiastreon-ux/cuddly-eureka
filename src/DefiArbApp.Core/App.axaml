@@ -1,0 +1,39 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DefiArbApp.Core.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <!-- Paleta Deluxe/Elite: acento dorado sobre el tema oscuro -->
+    <Color x:Key="EliteGoldColor">#FFD700</Color>
+    <Color x:Key="EliteGoldDarkColor">#B8860B</Color>
+    <SolidColorBrush x:Key="EliteGoldBrush" Color="{StaticResource EliteGoldColor}"/>
+    <SolidColorBrush x:Key="EliteGoldDarkBrush" Color="{StaticResource EliteGoldDarkColor}"/>
+    <LinearGradientBrush x:Key="EliteGoldGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+      <GradientStop Color="{StaticResource EliteGoldColor}" Offset="0"/>
+      <GradientStop Color="#FFF7C200" Offset="0.5"/>
+      <GradientStop Color="{StaticResource EliteGoldDarkColor}" Offset="1"/>
+    </LinearGradientBrush>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <!-- Insignia Elite: borde dorado con gradiente para miembros Elite -->
+    <Style Selector="Border.elite-badge">
+      <Setter Property="Background" Value="{StaticResource EliteGoldGradientBrush}"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="8,2"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.elite-badge TextBlock">
+      <Setter Property="Foreground" Value="#FF1E1E2E"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <!-- Tarjetas deluxe del dashboard -->
+    <Style Selector="Border.deluxe-card">
+      <Setter Property="BorderBrush" Value="{StaticResource EliteGoldDarkBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="12"/>
+    </Style>
+  </Application.Styles>
+</Application>
