@@ -1,0 +1,24 @@
+{
+  "comment": "Politicas de dividendos, reserva y tesoreria + mapeo de DEX para swaps del fondo (proyecto futuro AgenciesHub).",
+  "policies": {
+    "defaultDividendBps": 5000,
+    "defaultReserveBps": 3000,
+    "defaultTreasuryBps": 2000,
+    "supportedTokens": [
+      { "symbol": "USDT", "chain": "BSC" },
+      { "symbol": "USDC", "chain": "BSC" },
+      { "symbol": "BUSD", "chain": "BSC" },
+      { "symbol": "DAI", "chain": "BSC" },
+      { "symbol": "WBNB", "chain": "BSC" },
+      { "symbol": "WETH", "chain": "Ethereum" },
+      { "symbol": "WMATIC", "chain": "Polygon" }
+    ],
+    "dexMapping": {
+      "pancakeswap-v2": { "chain": "BSC", "router": "0xD99D1c33F9fC3444f8101754aBC46c52416550D8", "factory": "0x6725F303b657a9451d8BA641348b6761A6CC7a17" },
+      "biswap-v2": { "chain": "BSC", "router": "0x3a6d8cA21D1CF76F653A67577FA0D27453350dD8", "factory": "0x858E3312ed3A876947EA49d572A7C42DE08af7EE" },
+      "apeswap-v2": { "chain": "BSC", "router": "0xcF0feBd3f17CEf5b47b0cD257aCf6025c5BFf3b7", "factory": "0x0841BD0B734E4F5853f0dD8d7Ea041c241fb0Da6" },
+      "uniswap-v2": { "chain": "Ethereum", "router": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D", "factory": "0x5C69bEe701ef814a2B6a3EDD4B1652AD9cc5aA6f" },
+      "quickswap-v2": { "chain": "Polygon", "router": "0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff", "factory": "0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32" }
+    }
+  }
+}

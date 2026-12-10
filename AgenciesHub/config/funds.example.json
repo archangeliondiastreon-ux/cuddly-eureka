@@ -1,0 +1,39 @@
+{
+  "comment": "Catalogo de fondos de convertibilidad (proyecto futuro AgenciesHub). Direcciones BSC mainnet; para testnet (97) usar las direcciones de testnet de cada token.",
+  "funds": [
+    {
+      "fundId": "agencies-bsc",
+      "name": "Fondo de Convertibilidad Agencias (BSC)",
+      "ownerAddress": "",
+      "tokens": [
+        { "tokenSymbol": "USDT", "tokenAddress": "0x55d398326f99059ff775485246999027b3197955", "decimals": 18, "active": true, "usdPrice": 1.0 },
+        { "tokenSymbol": "USDC", "tokenAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d", "decimals": 18, "active": true, "usdPrice": 1.0 },
+        { "tokenSymbol": "BUSD", "tokenAddress": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56", "decimals": 18, "active": true, "usdPrice": 1.0 },
+        { "tokenSymbol": "DAI", "tokenAddress": "0x1af3f329e8be154074d8769d1ffa4ee058b1dbc3", "decimals": 18, "active": true, "usdPrice": 1.0 },
+        { "tokenSymbol": "WBNB", "tokenAddress": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c", "decimals": 18, "active": true, "usdPrice": 300.0 }
+      ],
+      "dividendBps": 5000,
+      "reserveBps": 3000,
+      "treasuryBps": 2000,
+      "totalAssetsUsd": 0.0,
+      "active": true,
+      "createdAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "fundId": "agencies-polygon",
+      "name": "Fondo de Convertibilidad Agencias (Polygon)",
+      "ownerAddress": "",
+      "tokens": [
+        { "tokenSymbol": "USDT", "tokenAddress": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", "decimals": 6, "active": true, "usdPrice": 1.0 },
+        { "tokenSymbol": "USDC", "tokenAddress": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174", "decimals": 6, "active": true, "usdPrice": 1.0 },
+        { "tokenSymbol": "WMATIC", "tokenAddress": "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270", "decimals": 18, "active": true, "usdPrice": 0.8 }
+      ],
+      "dividendBps": 5000,
+      "reserveBps": 3000,
+      "treasuryBps": 2000,
+      "totalAssetsUsd": 0.0,
+      "active": false,
+      "createdAt": "2026-12-10T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local app data (cuentas cifradas y ajustes con credenciales SMTP)
+accounts.json
+settings.json
+*.db
+
+# Secrets y claves jamas commitear
+*.pem
+*.pfx
+*.key
+.env
+secrets.json
