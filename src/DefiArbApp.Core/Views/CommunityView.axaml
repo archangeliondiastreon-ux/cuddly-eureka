@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.CommunityView"
+             x:DataType="vm:CommunityViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="12" MaxWidth="640">
+
+      <TextBlock Text="Comunidad" FontSize="22" FontWeight="Bold"/>
+      <TextBlock Text="{Binding Settings.ProjectTagline}" TextWrapping="Wrap" Opacity="0.8"/>
+
+      <Border Background="#FF2B3A55" CornerRadius="8" Padding="12">
+        <StackPanel Spacing="8">
+          <TextBlock Text="GitHub" FontSize="16" FontWeight="Bold"/>
+          <TextBlock Text="{Binding Settings.RepoUrl}" TextWrapping="Wrap" FontFamily="Monospace" FontSize="12"/>
+          <WrapPanel>
+            <Button Content="Abrir repo" Command="{Binding OpenRepoCommand}" Margin="0,0,8,4"/>
+            <Button Content="⭐ Stargazers" Command="{Binding OpenStarsCommand}" Margin="0,0,8,4"/>
+            <Button Content="Issues" Command="{Binding OpenIssuesCommand}" Margin="0,0,8,4"/>
+            <Button Content="Discussions" Command="{Binding OpenDiscussionsCommand}" Margin="0,0,8,4"/>
+            <Button Content="Releases" Command="{Binding OpenReleasesCommand}" Margin="0,0,8,4"/>
+            <Button Content="Copiar URL del repo" Command="{Binding CopyRepoUrlCommand}"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Background="#FF1E1E2E" CornerRadius="8" Padding="12">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Comunidad y redes" FontSize="16" FontWeight="Bold"/>
+          <WrapPanel>
+            <Button Content="Discord" Command="{Binding OpenDiscordCommand}" Margin="0,0,8,4"/>
+            <Button Content="Telegram" Command="{Binding OpenTelegramCommand}" Margin="0,0,8,4"/>
+            <Button Content="X / Twitter" Command="{Binding OpenXCommand}" Margin="0,0,8,4"/>
+            <Button Content="Sitio web" Command="{Binding OpenWebsiteCommand}" Margin="0,0,8,4"/>
+            <Button Content="🌐 Landing page (cashbacks, productos coming soon)" Command="{Binding OpenLandingCommand}"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="Los enlaces se abren en el navegador del sistema. Configuralos en Configuracion." Opacity="0.6" TextWrapping="Wrap"/>
+      <TextBlock Text="{Binding StatusMessage}" Foreground="#FFA500"/>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
