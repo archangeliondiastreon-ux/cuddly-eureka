@@ -1,0 +1,84 @@
+{
+  "comment": "Catalogo de exchangers DeFi (DEX) por red EVM. Las direcciones son las oficiales publicas de cada protocolo (ver fuentes en docs/multi-dex-multi-chain.md); verificalas siempre en la documentacion oficial antes de operar en mainnet. REYNA (contracts/ReynaToken.sol) y SANT (contracts/SantoReceptacle.sol) son BEP-20/ERC-20 planos (sin blacklist, sin impuesto, sin hooks), listables como par en CUALQUIERA de estos DEX. type: V2 (router estilo Uniswap V2/PancakeSwap V2, ejecutable on-chain por SmartMaster.startArbMultiDex*), V3 (liquidez concentrada, cotizacion via quoter), Solidly (Aerodrome), Aggregator (smart router). feeBps: fee por salto en V2 (25=0.25%, 30=0.30%); feeTier: tier default en V3 (100/500/3000/10000).",
+  "chains": [
+    {
+      "chainId": 97,
+      "name": "BSC Testnet",
+      "wrappedNative": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+      "dexs": [
+        { "id": "pancakeswap-v2", "name": "PancakeSwap V2", "type": "V2", "router": "0xD99D1c33F9fC3444f8101754aBC46c52416550D8", "factory": "0x6725F303b657a9451d8BA641348b6761A6CC7a17", "quoter": "", "feeBps": 25, "feeTier": 0, "active": true },
+        { "id": "pancakeswap-v3", "name": "PancakeSwap V3", "type": "V3", "router": "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4", "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865", "quoter": "", "feeBps": 0, "feeTier": 500, "active": true }
+      ],
+      "lenders": [
+        { "provider": "", "kind": "pancake-v3-pool", "active": true, "note": "elegir el pool V3 del par en testnet (pool.flash)" }
+      ]
+    },
+    {
+      "chainId": 56,
+      "name": "BNB Smart Chain (mainnet)",
+      "wrappedNative": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "dexs": [
+        { "id": "pancakeswap-v2", "name": "PancakeSwap V2", "type": "V2", "router": "0x10ED43C718714eb63d5aA57B78B54704E256024E", "factory": "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73", "quoter": "", "feeBps": 25, "feeTier": 0, "active": true },
+        { "id": "pancakeswap-v3", "name": "PancakeSwap V3", "type": "V3", "router": "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4", "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865", "quoter": "0xB048Bbc1Ee6b733FFfCFb9E9CeF7375518e25997", "feeBps": 0, "feeTier": 500, "active": true },
+        { "id": "biswap-v2", "name": "Biswap V2", "type": "V2", "router": "0x3a6d8cA21D1CF76F653A67577FA0D27453350dD8", "factory": "0x858E3312ed3A876947EA49d572A7C42DE08af7EE", "quoter": "", "feeBps": 20, "feeTier": 0, "active": true, "note": "fee habitual 0.20% en Biswap V2; confirmar en el contrato del par" },
+        { "id": "apeswap-v2", "name": "ApeSwap V2", "type": "V2", "router": "0xcF0feBd3f17CEf5b47b0cD257aCf6025c5BFf3b7", "factory": "0x0841BD0B734E4F5853f0dD8d7Ea041c241fb0Da6", "quoter": "", "feeBps": 20, "feeTier": 0, "active": true, "note": "fee habitual 0.20% en ApeSwap; confirmar en el contrato del par" },
+        { "id": "biswap-smart-router", "name": "Biswap Smart Router", "type": "Aggregator", "router": "0x0eB6949e725A295Ecb3BEacFc3766610BC970BEF", "factory": "0x858E3312ed3A876947EA49d572A7C42DE08af7EE", "quoter": "", "feeBps": 0, "feeTier": 0, "active": true }
+      ],
+      "lenders": [
+        { "provider": "0x794a61358D6845594F94dc1DB02A252b5b4814aD", "kind": "aave-v3", "active": true, "note": "Aave V3 Pool en BSC; premium 0.05%" },
+        { "provider": "", "kind": "pancake-v3-pool", "active": true, "note": "cualquier pool V3 de PancakeSwap (pool.flash); fee = tier del pool" }
+      ]
+    },
+    {
+      "chainId": 1,
+      "name": "Ethereum (mainnet)",
+      "wrappedNative": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "dexs": [
+        { "id": "uniswap-v2", "name": "Uniswap V2", "type": "V2", "router": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D", "factory": "0x5C69bEe701ef814a2B6a3EDD4B1652AD9cc5aA6f", "quoter": "", "feeBps": 30, "feeTier": 0, "active": true },
+        { "id": "sushiswap-v2", "name": "SushiSwap V2", "type": "V2", "router": "0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F", "factory": "0xC0AEe478e3658e2610c5F7A4A2E1777cE9e4f2Ac", "quoter": "", "feeBps": 30, "feeTier": 0, "active": true },
+        { "id": "uniswap-v3", "name": "Uniswap V3", "type": "V3", "router": "0xE592427A0AEce92De3Edee1F18E0157C05861564", "factory": "0x1F98431c8aD98523631AE4a59f267346ea31F984", "quoter": "0xb27308f9F90D607463bb33eA1BeBb41C27CE5AB6", "feeBps": 0, "feeTier": 3000, "active": true }
+      ],
+      "lenders": [
+        { "provider": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2", "kind": "aave-v3", "active": true, "note": "Aave V3 Pool en Ethereum; premium 0.05%" }
+      ]
+    },
+    {
+      "chainId": 137,
+      "name": "Polygon PoS",
+      "wrappedNative": "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+      "dexs": [
+        { "id": "quickswap-v2", "name": "QuickSwap V2", "type": "V2", "router": "0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff", "factory": "0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32", "quoter": "", "feeBps": 30, "feeTier": 0, "active": true },
+        { "id": "sushiswap-v2", "name": "SushiSwap V2 (Polygon)", "type": "V2", "router": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506", "factory": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4", "quoter": "", "feeBps": 30, "feeTier": 0, "active": true },
+        { "id": "quickswap-v3", "name": "QuickSwap V3 (Algebra)", "type": "V3", "router": "0xf5b509bB0909a69B1c207E495f687a596C168E12", "factory": "0x411b0fAcC3489691f28ad58c47006AF5E3Ab3A28", "quoter": "0xa15F0D7377B2A0C0c10db057f641beD21028FC89", "feeBps": 0, "feeTier": 0, "active": true, "note": "fee dinamico (Algebra), no tier fijo" }
+      ],
+      "lenders": [
+        { "provider": "0x794a61358D6845594F94dc1DB02A252b5b4814aD", "kind": "aave-v3", "active": true, "note": "Aave V3 Pool en Polygon; premium 0.05%" }
+      ]
+    },
+    {
+      "chainId": 42161,
+      "name": "Arbitrum One",
+      "wrappedNative": "0x82aF49447D8a07e3bd95BD0d56f35d022aac0Da6",
+      "dexs": [
+        { "id": "uniswap-v3", "name": "Uniswap V3 (Arbitrum)", "type": "V3", "router": "0xE592427A0AEce92De3Edee1F18E0157C05861564", "factory": "0x1F98431c8aD98523631AE4a59f267346ea31F984", "quoter": "0xb27308f9F90D607463bb33eA1BeBb41C27CE5AB6", "feeBps": 0, "feeTier": 3000, "active": true },
+        { "id": "sushiswap-v2", "name": "SushiSwap V2 (Arbitrum)", "type": "V2", "router": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506", "factory": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4", "quoter": "", "feeBps": 30, "feeTier": 0, "active": true }
+      ],
+      "lenders": [
+        { "provider": "0xa97684ead0e402dC232d5A977953DF7ECDaB3D28", "kind": "aave-v3", "active": true, "note": "Aave V3 Pool en Arbitrum; premium 0.05%" }
+      ]
+    },
+    {
+      "chainId": 8453,
+      "name": "Base",
+      "wrappedNative": "0x4200000000000000000000000000000000000006",
+      "dexs": [
+        { "id": "uniswap-v3", "name": "Uniswap V3 (Base)", "type": "V3", "router": "0x2626664c2603336E57B271c5C0b26F421741e481", "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD", "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a", "feeBps": 0, "feeTier": 3000, "active": true },
+        { "id": "aerodrome", "name": "Aerodrome (Base)", "type": "Solidly", "router": "0xcF77a3Ba9A5CA399B7c97C74d54e5B1Beb874E43", "factory": "0x420DD381b31aEf6683db6B902084cB0FFECe40Da", "quoter": "", "feeBps": 0, "feeTier": 0, "active": true, "note": "rutas como structs (Solidly), no Router02; cotizar off-chain" },
+        { "id": "sushiswap-v2", "name": "SushiSwap V2 (Base)", "type": "V2", "router": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506", "factory": "", "quoter": "", "feeBps": 30, "feeTier": 0, "active": false, "note": "agregar la factory oficial de SushiSwap en Base antes de activar" }
+      ],
+      "lenders": [
+        { "provider": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5", "kind": "aave-v3", "active": true, "note": "Aave V3 Pool en Base; premium 0.05%" }
+      ]
+    }
+  ]
+}
