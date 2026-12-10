@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.LegalView"
+             x:DataType="vm:LegalViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="10" MaxWidth="680">
+
+      <TextBlock Text="Legal" FontSize="22" FontWeight="Bold"/>
+      <TextBlock Text="{Binding AcceptedTermsVersion, StringFormat='Términos aceptados (version): {0}'}" Opacity="0.8"/>
+      <Button Content="Ver suite legal completa en el repo (docs/legal)" Command="{Binding OpenLegalDocsCommand}" HorizontalAlignment="Left"/>
+
+      <Border BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="10">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Términos de servicio (resumen)" FontWeight="Bold"/>
+          <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.85"
+                     Text="La app es una herramienta tecnica de analisis y ejecucion de arbitraje en DEX (Uniswap / PancakeSwap) bajo tu exclusiva responsabilidad. No somos asesores financieros, no custody fondos (el escrow P2P es on-chain y no custodial) y no garantizamos ganancias. El uso esta sujeto a la legislacion de tu jurisdiccion (en Argentina, registro PSAV ante CNV para proveedores de servicios de activos virtuales)."/>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#FFB8860B" BorderThickness="1" CornerRadius="6" Padding="10">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Declaracion de riesgos (resumen)" FontWeight="Bold"/>
+          <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.85"
+                     Text="Los criptoactivos son volatiles y de alto riesgo; podes perder todo el capital. Los smart contracts pueden tener bugs o ser explotados aunque esten auditados. Las flash loans y el arbitraje conllevan riesgo de slippage, gas y fallas de RPC. Los tokens (REYNA/Reynas) no prometen retorno. Nunca inviertas mas de lo que puedas perder. DYOR."/>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="10">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Privacidad (resumen)" FontWeight="Bold"/>
+          <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.85"
+                     Text="Todo se procesa localmente en tu dispositivo. La clave privada se guarda cifrada AES-256-GCM (y el vault de contratos con PQC hibrido ML-KEM-768 + AES-256-GCM) bajo tu contraseña maestra; nunca enviamos claves ni datos a servidores nuestros. Solo se abren URLs externas (GitHub, redes, exchangers) cuando vos lo pedis."/>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#FF2E8B57" BorderThickness="1" CornerRadius="6" Padding="10">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Checklist de auditoria para contratos en Uniswap / PancakeSwap" FontWeight="Bold"/>
+          <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.85"
+                     Text="Antes de interactuar con cualquier contrato de estos DEX (o un fork), verificar: codigo verificado on-chain (eth_getCode), funciones criticas con access control, proteccion contra reentrancia, validacion del callback de flash loan, oracles con TWAP, limites de slippage, eventos por cada cambio de estado, y auditoria externa. El detalle esta en docs/legal/audit-checklist-uniswap-pancakeswap.md."/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

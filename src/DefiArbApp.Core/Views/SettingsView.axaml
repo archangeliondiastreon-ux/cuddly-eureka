@@ -1,0 +1,111 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="8" MaxWidth="560">
+
+      <TextBlock Text="Configuracion" FontSize="22" FontWeight="Bold"/>
+
+      <TextBlock Text="Red" FontWeight="Bold"/>
+      <TextBox Text="{Binding Settings.RpcUrl}" Watermark="RPC URL"/>
+      <TextBox Text="{Binding Settings.ChainId}" Watermark="Chain ID (97 testnet / 56 mainnet)"/>
+      <TextBox Text="{Binding Settings.NetworkName}" Watermark="Nombre de red"/>
+      <WrapPanel>
+        <Button Content="BSC Testnet" Command="{Binding UseBscTestnetCommand}" Margin="0,0,8,0"/>
+        <Button Content="BSC Mainnet" Command="{Binding UseBscMainnetCommand}" Margin="0,0,8,0"/>
+        <Button Content="Probar conexion" Command="{Binding TestConnectionCommand}"/>
+      </WrapPanel>
+
+      <TextBlock Text="DEX (Uniswap / PancakeSwap)" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBox Text="{Binding Settings.DexName}" Watermark="Nombre del DEX"/>
+      <TextBox Text="{Binding Settings.RouterAddress}" Watermark="Router del DEX"/>
+      <TextBox Text="{Binding Settings.FactoryAddress}" Watermark="Factory del DEX"/>
+      <WrapPanel>
+        <Button Content="PancakeSwap (BSC)" Command="{Binding UsePancakeSwapCommand}" Margin="0,0,8,0"/>
+        <Button Content="Uniswap (Ethereum)" Command="{Binding UseUniswapEthereumCommand}" Margin="0,0,8,0"/>
+        <Button Content="Uniswap (Base)" Command="{Binding UseUniswapBaseCommand}"/>
+      </WrapPanel>
+
+      <TextBlock Text="Contrato y pares" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBox Text="{Binding Settings.ContractAddress}" Watermark="Direccion del contrato FlashArbitrage"/>
+      <TextBox Text="{Binding Settings.FlashPoolV3}" Watermark="Pool V3 (flash loan)"/>
+      <TextBox Text="{Binding Settings.PairA}" Watermark="Pair V2 A (token caro)"/>
+      <TextBox Text="{Binding Settings.PairB}" Watermark="Pair V2 B (token barato)"/>
+      <TextBox Text="{Binding Settings.TokenA}" Watermark="Token A (el que si presta)"/>
+      <TextBox Text="{Binding Settings.TokenB}" Watermark="Token B (intermedio)"/>
+
+      <TextBlock Text="Ejecucion" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBox Text="{Binding Settings.MinProfit}" Watermark="Ganancia minima (token A)"/>
+      <TextBox Text="{Binding Settings.MaxGasPriceGwei}" Watermark="Gas maximo (gwei)"/>
+      <TextBox Text="{Binding Settings.PollIntervalMs}" Watermark="Intervalo de sondeo (ms)"/>
+      <CheckBox Content="Ejecutar automaticamente (AutoExecute)" IsChecked="{Binding Settings.AutoExecute}"/>
+
+      <TextBlock Text="Comunidad / publicidad" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBox Text="{Binding Settings.RepoUrl}" Watermark="URL del repo de GitHub"/>
+      <TextBox Text="{Binding Settings.DiscordUrl}" Watermark="URL del servidor de Discord"/>
+      <TextBox Text="{Binding Settings.TelegramUrl}" Watermark="URL del canal de Telegram"/>
+      <TextBox Text="{Binding Settings.XUrl}" Watermark="URL de X / Twitter"/>
+      <TextBox Text="{Binding Settings.WebsiteUrl}" Watermark="Sitio web del proyecto"/>
+      <TextBox Text="{Binding Settings.ProjectTagline}" Watermark="Frase promocional del proyecto"/>
+
+      <TextBlock Text="Incentivos / anuncios" FontWeight="Bold" Margin="0,8,0,0"/>
+      <CheckBox Content="Mostrar anuncios (AdMob en Android)" IsChecked="{Binding Settings.AdsEnabled}"/>
+      <TextBox Text="{Binding Settings.AdMobAppId}" Watermark="AdMob App ID (ca-app-pub-...~...)"/>
+      <TextBox Text="{Binding Settings.AdMobBannerId}" Watermark="AdMob Banner Ad Unit ID (ca-app-pub-.../...)"/>
+      <TextBox Text="{Binding Settings.SponsoredContactUrl}" Watermark="Contacto para anunciarse (email/URL)"/>
+      <TextBox Text="{Binding Settings.VipPaymentUrl}" Watermark="URL de pago VIP (on-chain coming soon)"/>
+      <TextBox Text="{Binding Settings.CommunityUrl}" Watermark="Comunidad para avisos (exchangers coming soon)"/>
+
+      <TextBlock Text="Reyna / P2P / multi-stable / captcha (coming soon)" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBox Text="{Binding Settings.ReynaTokenAddress}" Watermark="Direccion del token REYNA (BEP-20)"/>
+      <TextBox Text="{Binding Settings.P2PEscrowAddress}" Watermark="Direccion del contrato P2PEscrow"/>
+      <TextBox Text="{Binding Settings.MonitoredStables}" Watermark="Stablecoins monitoreadas (USDT,USDC,BUSD,DAI)"/>
+      <TextBox Text="{Binding Settings.AdRevenueToTokenBps}" Watermark="% de ingresos de ads a tesoreria REYNA (3000 = 30%)"/>
+      <TextBox Text="{Binding Settings.AdMobRewardedId}" Watermark="AdMob Rewarded Ad Unit ID (verificacion con anuncio)"/>
+      <CheckBox Content="Captcha obligatorio en acciones sensibles (retiros)" IsChecked="{Binding Settings.CaptchaRequiredForSensitiveActions}"/>
+      <CheckBox Content="Permitir verificar con anuncio rewarded (opt-in, siempre etiquetado)" IsChecked="{Binding Settings.CaptchaAdEnabled}"/>
+
+      <TextBlock Text="Email SMTP (produccion, para códigos de verificación)" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBox Text="{Binding Settings.SmtpHost}" Watermark="SMTP host (vacío = modo dev: el código se muestra en pantalla)"/>
+      <TextBox Text="{Binding Settings.SmtpPort}" Watermark="Puerto SMTP (587)"/>
+      <TextBox Text="{Binding Settings.SmtpUser}" Watermark="Usuario SMTP"/>
+      <TextBox Text="{Binding Settings.SmtpFrom}" Watermark="Remitente (From:); vacío = se usa el usuario"/>
+      <CheckBox Content="Usar SSL/TLS (recomendado)" IsChecked="{Binding Settings.SmtpUseSsl}"/>
+      <TextBox Text="{Binding SmtpPasswordInput}" PasswordChar="*" Watermark="Contraseña SMTP (se guarda cifrada con la maestra, nunca en texto plano)"/>
+
+      <TextBlock Text="Seguridad" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBox Text="{Binding MasterPassword}" PasswordChar="*" Watermark="Contraseña maestra (la del login; cifra la clave)"/>
+      <TextBox Text="{Binding PrivateKeyInput}" PasswordChar="*" Watermark="Clave privada (0x...) - solo para guardar cifrada"/>
+      <WrapPanel>
+        <Button Content="Guardar" Command="{Binding SaveCommand}" Margin="0,0,8,0"/>
+        <Button Content="Cargar clave cifrada" Command="{Binding LoadKeyCommand}"/>
+      </WrapPanel>
+
+      <TextBlock Text="Cuenta (sign up opcional, sin KYC) y 2FA" FontWeight="Bold" Margin="0,8,0,0"/>
+      <TextBlock Text="{Binding AccountInfo}" TextWrapping="Wrap" FontSize="12" Opacity="0.85"/>
+      <WrapPanel>
+        <Button Content="Enviar código al email" Command="{Binding SendEmailCodeCommand}" Margin="0,0,8,0"/>
+        <TextBox Text="{Binding EmailCodeInput}" Watermark="Código de email" Width="140" Margin="0,0,8,0"/>
+        <Button Content="Verificar email" Command="{Binding VerifyEmailCodeCommand}"/>
+      </WrapPanel>
+      <TextBlock Text="{Binding DevEmailCode, StringFormat='(dev) código enviado: {0}'}" FontFamily="Monospace" FontSize="11" Foreground="#FFA500"/>
+      <WrapPanel>
+        <Button Content="Activar 2FA (Google Authenticator)" Command="{Binding EnableTotpCommand}" Margin="0,0,8,0"/>
+        <TextBox Text="{Binding TotpCodeInput}" Watermark="Código TOTP" Width="140" Margin="0,0,8,0"/>
+        <Button Content="Desactivar 2FA" Command="{Binding DisableTotpCommand}"/>
+      </WrapPanel>
+      <TextBlock Text="Clave TOTP (base32):" FontSize="11" Opacity="0.7"/>
+      <TextBlock Text="{Binding TotpSecret}" FontFamily="Monospace" FontSize="11" TextWrapping="Wrap"/>
+      <TextBlock Text="otpauth://:" FontSize="11" Opacity="0.7"/>
+      <TextBlock Text="{Binding TotpUri}" FontFamily="Monospace" FontSize="10" TextWrapping="Wrap"/>
+      <TextBlock Text="Códigos de respaldo (guardalos, son de un solo uso):" FontSize="11" Opacity="0.7"/>
+      <TextBlock Text="{Binding BackupCodes}" FontFamily="Monospace" FontSize="11" TextWrapping="Wrap"/>
+
+      <TextBlock Text="{Binding Settings.AcceptedTermsVersion, StringFormat='Términos y riesgos aceptados (version): {0}'}" FontSize="11" Opacity="0.7"/>
+      <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#FFA500"/>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

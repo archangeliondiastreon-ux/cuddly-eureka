@@ -1,0 +1,170 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.IncentivesView"
+             x:DataType="vm:IncentivesViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="12">
+
+      <TextBlock Text="Incentivos" FontSize="22" FontWeight="Bold"/>
+      <TextBlock Text="Espacio patrocinado + membresias VIP + proximas integraciones. Los criptoactivos son volatiles y de alto riesgo: nada de aca es consejo financiero. DYOR."
+                 TextWrapping="Wrap" Opacity="0.7" FontSize="12"/>
+
+      <TabControl>
+
+        <!-- 1. Proyectos patrocinados (fees) -->
+        <TabItem Header="Patrocinados">
+          <StackPanel Spacing="8" Margin="0,8,0,0">
+            <WrapPanel>
+              <TextBlock Text="Ingresos por publicidad (fees): " VerticalAlignment="Center"/>
+              <TextBlock Text="{Binding TotalFeesUsd, StringFormat='{}{0:F2} USD'}" FontWeight="Bold" VerticalAlignment="Center"/>
+            </WrapPanel>
+            <ItemsControl ItemsSource="{Binding Sponsored}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#FFB8860B" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,4,0,0">
+                    <StackPanel Spacing="4">
+                      <WrapPanel>
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" Margin="0,0,8,0"/>
+                        <Border Background="#FFB8860B" CornerRadius="4" Padding="4,1">
+                          <TextBlock Text="Patrocinado" FontSize="11"/>
+                        </Border>
+                      </WrapPanel>
+                      <TextBlock Text="{Binding Tagline}" TextWrapping="Wrap" Opacity="0.85"/>
+                      <WrapPanel>
+                        <Button Content="Visitar" Command="{Binding $parent[ItemsControl].DataContext.OpenSponsoredCommand}" CommandParameter="{Binding}" Margin="0,0,6,0"/>
+                        <Button Content="Auditoria" Command="{Binding $parent[ItemsControl].DataContext.OpenAuditCommand}" CommandParameter="{Binding}" Margin="0,0,6,0"/>
+                        <Button Content="Verificar contrato" Command="{Binding $parent[ItemsControl].DataContext.VerifySponsoredCommand}" CommandParameter="{Binding}" Margin="0,0,6,0"/>
+                        <Button Content="Reportar" Command="{Binding $parent[ItemsControl].DataContext.ReportSponsoredCommand}" CommandParameter="{Binding}"/>
+                      </WrapPanel>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="Contenido de terceros pagado. Verificamos que el contrato exista on-chain, pero no auditamos el proyecto: investigalo vos antes de interactuar."
+                       TextWrapping="Wrap" FontSize="11" Opacity="0.6"/>
+            <Button Content="Quiero anunciarme aca (fees)" Command="{Binding OpenAdsContactCommand}" HorizontalAlignment="Left"/>
+          </StackPanel>
+        </TabItem>
+
+        <!-- 2. Anuncios (AdMob en Android, placeholder en desktop) -->
+        <TabItem Header="Anuncios">
+          <StackPanel Spacing="8" Margin="0,8,0,0">
+            <TextBlock Text="Banner (AdMob en Android). Otras opciones de monetización: Amazon Ads (APS/TAM/UAM, lado publicador, solo con aprobación y revisión de contenido) y redes crypto nativas como Coinzilla/A-ADS/Bitmedia/AdsGram/Adsun por su SDK/API:" TextWrapping="Wrap"/>
+            <Border BorderBrush="#444" BorderThickness="1" CornerRadius="8" Padding="8" MinHeight="90">
+              <Panel>
+                <ContentControl Content="{Binding AdBannerControl}"/>
+                <StackPanel IsVisible="{Binding AdBannerControl, Converter={x:Static ObjectConverters.IsNull}}" Spacing="6">
+                  <TextBlock Text="📢 Este espacio muestra anuncios en la version Android (AdMob)." TextWrapping="Wrap"/>
+                  <TextBlock Text="En desktop/iOS podes mostrar tu propia publicidad o dejar el espacio para sponsors." TextWrapping="Wrap" Opacity="0.7"/>
+                </StackPanel>
+              </Panel>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Probar intersticial" Command="{Binding ShowInterstitialCommand}" HorizontalAlignment="Left"/>
+              <Button Content="Cerrar anuncio (esta sesión)" Command="{Binding CloseAdsCommand}" IsVisible="{Binding CanCloseAds}" HorizontalAlignment="Left"/>
+            </StackPanel>
+            <Button Content="VIP: ver anuncio voluntario (ganás cashback)" Command="{Binding WatchVipAdCommand}" HorizontalAlignment="Left"/>
+            <TextBlock Text="Política: ads no invasivos, con cooldown, nunca en login/legales ni en el primer arranque; el rewarded es siempre opt-in. Los miembros Pro/VIP no ven anuncios forzados." TextWrapping="Wrap" Opacity="0.7" FontSize="12"/>
+          </StackPanel>
+        </TabItem>
+
+        <!-- 3. Membresias VIP -->
+        <TabItem Header="VIP">
+          <StackPanel Spacing="8" Margin="0,8,0,0">
+            <TextBlock Text="{Binding CurrentTier, StringFormat='Tu plan actual: {0}'}" FontWeight="Bold"/>
+            <ItemsControl ItemsSource="{Binding VipPlans}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#FF6A5ACD" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,10,10" Width="240">
+                    <StackPanel Spacing="6">
+                      <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
+                      <TextBlock Text="{Binding MonthlyPriceUsd, StringFormat='{}{0:F2} USD/mes'}"/>
+                      <ItemsControl ItemsSource="{Binding Benefits}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <TextBlock Text="• {Binding}" TextWrapping="Wrap" FontSize="12"/>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <Button Content="Elegir plan" Command="{Binding $parent[ItemsControl].DataContext.SubscribeVipCommand}" CommandParameter="{Binding}"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="Los beneficios son del servicio (fees, alertas, soporte). No prometemos ganancias. El pago on-chain de la membresia llega con la proxima actualizacion."
+                       TextWrapping="Wrap" FontSize="11" Opacity="0.6"/>
+          </StackPanel>
+        </TabItem>
+
+        <!-- 4. Exchangers coming soon -->
+        <TabItem Header="Exchangers (coming soon)">
+          <StackPanel Spacing="8" Margin="0,8,0,0">
+            <TextBlock Text="Proximamente: depositar y retirar entre el bot y estos exchangers via sus APIs oficiales." TextWrapping="Wrap" Opacity="0.8"/>
+            <ItemsControl ItemsSource="{Binding Exchanges}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#FF2E8B57" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,4,0,0">
+                    <StackPanel Spacing="4">
+                      <WrapPanel>
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" Margin="0,0,8,0"/>
+                        <Border Background="#FF2E8B57" CornerRadius="4" Padding="4,1">
+                          <TextBlock Text="Coming soon" FontSize="11"/>
+                        </Border>
+                      </WrapPanel>
+                      <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Opacity="0.85" FontSize="12"/>
+                      <WrapPanel>
+                        <Button Content="Avisame cuando lance" Command="{Binding $parent[ItemsControl].DataContext.NotifyExchangeCommand}" CommandParameter="{Binding}" Margin="0,0,6,0"/>
+                        <Button Content="Sitio" Command="{Binding $parent[ItemsControl].DataContext.OpenExchangeSiteCommand}" CommandParameter="{Binding}"/>
+                      </WrapPanel>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </TabItem>
+
+        <!-- 5. Cashback -->
+        <TabItem Header="💰 Cashback">
+          <StackPanel Spacing="8" Margin="0,8,0,0">
+            <Border BorderBrush="#FFB8860B" BorderThickness="1" CornerRadius="8" Padding="12">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Tu cashback acumulado" FontWeight="Bold"/>
+                <TextBlock Text="{Binding CashbackBalance, StringFormat='{}{0:F4} REYNA (saldo local)'}" FontSize="20" FontWeight="Bold"/>
+                <TextBlock Text="{Binding CashbackInfo}" TextWrapping="Wrap" FontSize="12" Opacity="0.85"/>
+              </StackPanel>
+            </Border>
+            <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.7"
+                       Text="Cómo se acredita: cada ingreso real de publicidad (AdMob u otra red) registra en el libro mayor local cuánto se reparte entre los usuarios con email verificado. Sin ingresos por ads no hay cashback. El retiro efectivo es coming soon."/>
+          </StackPanel>
+        </TabItem>
+
+        <!-- 6. Token REYNA + captcha con anuncio (coming soon) -->
+        <TabItem Header="Reyna Ads (coming soon)">
+          <StackPanel Spacing="8" Margin="0,8,0,0">
+            <Border Background="#FF3A3A2E" CornerRadius="8" Padding="10">
+              <StackPanel Spacing="4">
+                <TextBlock Text="🪙 Token de publicidad REYNA + captcha con anuncio" FontWeight="Bold"/>
+                <TextBlock Text="{Binding ReynaSummary}" TextWrapping="Wrap" FontSize="12" Opacity="0.9"/>
+              </StackPanel>
+            </Border>
+            <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.75"
+                       Text="Proximamente: crear el contrato del token REYNA en la blockchain, trading P2P con escrow on-chain (celular y tableta), pagos de grandes sumas con REYNA y arbitraje multi-stable entre exchangers y PancakeSwap. Ver seccion TrackRecord para el roadmap completo."/>
+          </StackPanel>
+        </TabItem>
+
+      </TabControl>
+
+      <TextBlock Text="{Binding StatusMessage}" Foreground="#FFA500" TextWrapping="Wrap"/>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

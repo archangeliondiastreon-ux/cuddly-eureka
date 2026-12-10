@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Grid ColumnDefinitions="200,*">
+    <!-- Panel lateral (en movil se ve como menu superior por el ancho) -->
+    <Border Grid.Column="0" Background="#FF1E1E2E" Padding="12">
+      <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="DeFi Arb App" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+          <Border Classes="elite-badge" IsVisible="{Binding IsElite}">
+            <TextBlock Text="👑 ELITE"/>
+          </Border>
+        </StackPanel>
+        <TextBlock Text="{Binding TierName, StringFormat='Tier: {0}'}" FontSize="11" Opacity="0.7" Margin="0,0,0,12"/>
+        <Button Content="Dashboard" Command="{Binding GoDashboardCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="Configuracion" Command="{Binding GoSettingsCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="Comunidad" Command="{Binding GoCommunityCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="Incentivos" Command="{Binding GoIncentivesCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="TrackRecord" Command="{Binding GoTrackRecordCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="Motor (trading)" Command="{Binding GoEngineCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="Legal" Command="{Binding GoLegalCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="Bloquear (login)" Command="{Binding LockCommand}" HorizontalAlignment="Stretch" Margin="0,12,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}"/>
+  </Grid>
+</UserControl>

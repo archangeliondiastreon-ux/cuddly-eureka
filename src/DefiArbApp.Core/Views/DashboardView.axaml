@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="12">
+
+      <TextBlock Text="Dashboard" FontSize="22" FontWeight="Bold"/>
+
+      <!-- Banner de apoyo al proyecto (publicidad propia / comunidad) -->
+      <Border Background="#FF2B3A55" CornerRadius="8" Padding="10">
+        <WrapPanel>
+          <TextBlock Text="⭐ Apoyá el proyecto en GitHub" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <Button Content="Star en GitHub" Command="{Binding StarOnGitHubCommand}"/>
+        </WrapPanel>
+      </Border>
+
+      <WrapPanel>
+        <Button Content="Iniciar / Detener bot" Command="{Binding ToggleBotCommand}" Margin="0,0,8,0"/>
+        <Button Content="Actualizar balances" Command="{Binding RefreshBalancesCommand}" Margin="0,0,8,0"/>
+        <Button Content="Retirar fondos (withdraw)" Command="{Binding WithdrawCommand}"/>
+      </WrapPanel>
+
+      <!-- Gate de verificacion para acciones sensibles: captcha comun o anuncio rewarded opt-in -->
+      <Border IsVisible="{Binding ShowCaptcha}" Background="#FF3A3A55" CornerRadius="8" Padding="12" Margin="0,4,0,4">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Verificacion de seguridad" FontWeight="Bold"/>
+          <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.85"
+                     Text="Resolvé el captcha para continuar (protege retiros y otras acciones sensibles). Alternativa: ver un anuncio rewarded voluntario, siempre mostrado como anuncio."/>
+          <TextBlock Text="{Binding CaptchaQuestion}" FontSize="22" FontWeight="Bold"/>
+          <TextBox Text="{Binding CaptchaAnswer}" Watermark="Respuesta" MaxWidth="120" HorizontalAlignment="Left"/>
+          <WrapPanel>
+            <Button Content="Verificar" Command="{Binding SubmitCaptchaCommand}" Margin="0,0,8,0"/>
+            <Button Content="Verificar con anuncio (opt-in)" Command="{Binding UseAdInsteadOfCaptchaCommand}"/>
+          </WrapPanel>
+          <TextBlock Text="{Binding CaptchaError}" Foreground="#FF6666" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="{Binding StatusText}" FontWeight="Bold"/>
+      <TextBlock Text="{Binding ConnectionInfo}"/>
+      <TextBlock Text="{Binding AccountAddress}"/>
+      <TextBlock Text="{Binding NativeBalance}"/>
+
+      <TextBlock Text="Oportunidades detectadas" FontSize="16" FontWeight="Bold" Margin="0,8,0,0"/>
+      <ItemsControl ItemsSource="{Binding Opportunities}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,4,0,0">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding DetectedAt, StringFormat='{}{0:HH:mm:ss}'}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SpreadPct, StringFormat='Spread: {0:F3}%'}"/>
+                <TextBlock Text="{Binding EstimatedNetPct, StringFormat='Neto estimado: {0:F3}%'}"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="Log" FontSize="16" FontWeight="Bold" Margin="0,8,0,0"/>
+      <ItemsControl ItemsSource="{Binding Logs}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding}" FontFamily="Monospace" FontSize="12"/>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

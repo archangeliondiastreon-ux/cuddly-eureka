@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+  <Grid>
+    <Border Background="#FF1E1E2E"/>
+    <Border Background="#FF2A2A3E" CornerRadius="12" Padding="24" Width="420"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="12">
+        <TextBlock Text="DeFi Arb App" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding Title}" FontSize="16" HorizontalAlignment="Center" Opacity="0.85"/>
+
+        <!-- Paso 1: contraseña (+ sign up opcional en el primer uso) -->
+        <StackPanel Spacing="12" IsVisible="{Binding !ShowEmailCode}">
+          <StackPanel Spacing="12" IsVisible="{Binding !ShowTotp}">
+            <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.7" IsVisible="{Binding IsSetupMode}"
+                       Text="Elegí una contraseña maestra (mínimo 8 caracteres). Cifra tu clave privada con AES-256-GCM: sin ella no se desbloquea la app. Email y teléfono son OPCIONALES y no hacemos KYC/AML (la app es no custodial)."/>
+            <TextBox Text="{Binding Password}" PasswordChar="*" Watermark="Contraseña maestra"/>
+            <StackPanel Spacing="8" IsVisible="{Binding IsSetupMode}">
+              <TextBox Text="{Binding ConfirmPassword}" PasswordChar="*" Watermark="Repetir contraseña"/>
+              <TextBox Text="{Binding Email}" Watermark="Email (opcional, verificable)"/>
+              <TextBox Text="{Binding Phone}" Watermark="Teléfono (opcional)"/>
+              <CheckBox IsChecked="{Binding AcceptedTerms}"
+                        Content="Leí y acepto los Términos de Servicio y la Declaración de Riesgos (docs/legal)"/>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Paso 2: codigo de email (solo si se ingreso email en el registro) -->
+          <StackPanel Spacing="8" IsVisible="{Binding ShowEmailCode}">
+            <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.8"
+                       Text="Te enviamos un número de seguridad de 9 dígitos a tu email. Ingresalo para verificarlo (válido 10 min). En esta build de desarrollo el código se muestra acá:"/>
+            <TextBlock Text="{Binding DevEmailCode}" FontFamily="Monospace" FontSize="18" FontWeight="Bold" Foreground="#FFA500"/>
+            <TextBox Text="{Binding EmailCode}" Watermark="Código de verificación"/>
+            <WrapPanel>
+              <Button Content="Verificar email" Command="{Binding SubmitEmailCodeCommand}" Margin="0,0,8,0"/>
+              <Button Content="Omitir por ahora" Command="{Binding SkipEmailCodeCommand}"/>
+            </WrapPanel>
+          </StackPanel>
+
+          <!-- Paso 2 (unlock): TOTP si el 2FA esta activo -->
+          <StackPanel Spacing="8" IsVisible="{Binding ShowTotp}">
+            <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.8"
+                       Text="Ingresá el código de 6 dígitos de Google Authenticator (o un código de respaldo)."/>
+            <TextBox Text="{Binding TotpCode}" Watermark="Código 2FA"/>
+            <Button Content="Verificar 2FA" Command="{Binding SubmitTotpCommand}"/>
+          </StackPanel>
+
+          <Button Content="Entrar" Command="{Binding SubmitCommand}" HorizontalAlignment="Stretch"
+                  IsVisible="{Binding ShowMainButton}"/>
+        </StackPanel>
+
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF6666" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

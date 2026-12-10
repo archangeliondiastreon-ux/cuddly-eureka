@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.EngineView"
+             x:DataType="vm:EngineViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="10" MaxWidth="680">
+
+      <TextBlock Text="Motor de trading local" FontSize="22" FontWeight="Bold"/>
+      <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.75"
+                 Text="Estilo Ollama: todo corre en tu dispositivo, tus claves y datos no salen a la nube. Por defecto es PAPER (solo senales); el modo live solo ejecuta arbitraje via tu contrato con AutoExecute."/>
+
+      <WrapPanel>
+        <Button Content="Iniciar / Detener motor" Command="{Binding ToggleEngineCommand}" Margin="0,0,8,0"/>
+        <CheckBox Content="Solo paper trading (recomendado)" IsChecked="{Binding PaperOnly}" VerticalAlignment="Center"/>
+      </WrapPanel>
+      <TextBlock Text="{Binding IsRunning, StringFormat='Estado: {0}'}"/>
+
+      <TextBlock Text="Estrategias" FontSize="16" FontWeight="Bold"/>
+      <ItemsControl ItemsSource="{Binding Strategies}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,4,0,0">
+              <StackPanel Spacing="2">
+                <WrapPanel>
+                  <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                  <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="12" Opacity="0.8"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="Senales" FontSize="16" FontWeight="Bold" Margin="0,8,0,0"/>
+      <ItemsControl ItemsSource="{Binding Signals}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border BorderBrush="#333" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,3,0,0">
+              <StackPanel Spacing="1">
+                <TextBlock Text="{Binding Action}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="12"/>
+                <TextBlock Text="{Binding AtUtc, StringFormat='{}{0:HH:mm:ss}'}" FontSize="11" Opacity="0.7"/>
+                <TextBlock Text="PAPER" Foreground="#FFA500" IsVisible="{Binding Paper}"/>
+                <TextBlock Text="{Binding TxHash}" FontFamily="Monospace" FontSize="10"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="Vault de contratos (cifrado PQC: ML-KEM-768 + AES-256-GCM, firma ML-DSA-3)" FontSize="16" FontWeight="Bold" Margin="0,10,0,0"/>
+      <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.75"
+                 Text="Cada contrato se guarda cifrado con criptografia post-cuantica hibrida (resistente a ataques futuros de computadoras cuanticas sobre datos guardados) y firmado con ML-DSA-3. Ningun cifrado es magico: esto protege el archivo en reposo; la seguridad real tambien depende de tu contraseña maestra."/>
+      <WrapPanel>
+        <Button Content="Cifrar contrato actual en el vault" Command="{Binding StoreCurrentContractCommand}" Margin="0,0,8,0"/>
+        <TextBox Text="{Binding VaultPassword}" PasswordChar="*" Watermark="Contraseña maestra (vault)" Width="220"/>
+      </WrapPanel>
+      <ItemsControl ItemsSource="{Binding VaultEntries}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border BorderBrush="#FF2E8B57" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,4,0,0">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Address}" FontFamily="Monospace" FontSize="11"/>
+                <TextBlock Text="{Binding Dex}" FontSize="11" Opacity="0.8"/>
+                <Button Content="Descifrar y verificar firma" Command="{Binding $parent[ItemsControl].DataContext.OpenVaultEntryCommand}" CommandParameter="{Binding}" HorizontalAlignment="Left"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#FFA500"/>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

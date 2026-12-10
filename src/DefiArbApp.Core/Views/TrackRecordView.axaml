@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DefiArbApp.Core.ViewModels"
+             x:Class="DefiArbApp.Core.Views.TrackRecordView"
+             x:DataType="vm:TrackRecordViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="10" MaxWidth="640">
+
+      <TextBlock Text="TrackRecord" FontSize="22" FontWeight="Bold"/>
+
+      <Border Background="#FF3A3A2E" CornerRadius="8" Padding="10">
+        <StackPanel Spacing="4">
+          <TextBlock Text="🔜 Coming soon" FontWeight="Bold"/>
+          <TextBlock TextWrapping="Wrap"
+                     Text="Proximamente: arbitraje P2P desde el celular y la tableta (escrow on-chain), el token de publicidad REYNA, pagos de grandes sumas con REYNA y arbitraje multi-stable entre exchangers y PancakeSwap. Todo con contratos verificados on-chain."/>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="Roadmap" FontSize="16" FontWeight="Bold"/>
+      <ItemsControl ItemsSource="{Binding Features}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,4,0,0">
+              <Grid ColumnDefinitions="Auto,*">
+                <TextBlock Grid.Column="0" Text="{Binding Icon}" FontSize="22" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                  <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="12" Opacity="0.85"/>
+                  <Button Content="Avisame cuando este listo"
+                          Command="{Binding $parent[ItemsControl].DataContext.NotifyFeatureCommand}"
+                          CommandParameter="{Binding}" HorizontalAlignment="Left" Margin="0,4,0,0"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="Track record" FontSize="16" FontWeight="Bold" Margin="0,8,0,0"/>
+      <Border BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="10">
+        <StackPanel Spacing="6">
+          <TextBlock TextWrapping="Wrap"
+                     Text="Aun no hay registros. Cuando el modulo P2P se active, cada operacion quedara asentada como una transaccion verificable on-chain (hash de tx + chainId): arbitrajes, trades P2P del escrow y pagos con REYNA."/>
+          <ItemsControl ItemsSource="{Binding Entries}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border BorderBrush="#333" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,4,0,0">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding Type}" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="12"/>
+                    <TextBlock Text="{Binding TxHash}" FontFamily="Monospace" FontSize="11"/>
+                    <TextBlock Text="Verificada on-chain" Foreground="#7CFC00" IsVisible="{Binding VerifiedOnChain}"/>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="Actualizar" Command="{Binding RefreshCommand}" HorizontalAlignment="Left"/>
+        </StackPanel>
+      </Border>
+
+      <Border Background="#FF2B3A55" CornerRadius="8" Padding="10">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Ingresos por publicidad destinados a REYNA (acumulado estimado)" FontWeight="Bold"/>
+          <TextBlock Text="{Binding TotalAdShareAccrued, StringFormat='{}{0:F6}'}"/>
+          <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.8"
+                     Text="Parte de los ingresos por anuncios (configurable en Ajustes) se destina a la tesoreria del token REYNA. El envio on-chain es coming soon; mientras tanto queda asentado en el ledger local. El token no promete retorno."/>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#FFA500"/>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
