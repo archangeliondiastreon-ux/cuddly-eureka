@@ -30,9 +30,14 @@ El "primer billete DeFi" sí es posible si se hace como un **e-money token (EMT)
 
 ## 4. Esquema técnico del prototipo (conceptual, no desplegar)
 
-- `ReynasToken` (BEP-20, como `contracts/ReynaToken.sol`) con `minter` autorizado y `redeem()` que quema y emite evento para la conciliación fiat.
-- `minter.mint(to, amount, depositId)` solo llamable por la wallet de conciliación de compliance, con `depositId` único conciliado off-chain.
-- `redeem(amount)`: quema del usuario y evento `RedeemRequested` que el backend paga por transferencia bancaria.
+- `ReynaToken` (BEP-20, `contracts/ReynaToken.sol`, ya endurecido como token de publicidad): ERC-20 completo compatible con `IERC20` de `SmartMaster.sol`, más:
+  - **`MAX_SUPPLY` fijo** (1.000 millones de REYNA): la emisión nunca puede superar el tope (`CapExceeded`).
+  - **Roles**: `owner` (gobernanza, idealmente multisig + timelock) y `minters` (tesorería / SmartMaster). `mint(to, amount)` y `mintReward(to, amount, purpose)` solo llamables por minter, con evento `Minted` trazable por propósito (recompensas de anuncios opt-in, cashback).
+  - **`burn` / `burnFrom`**: quema propia y buyback-quema desde la tesorería usando allowance.
+  - **Circuit breaker**: `pause()` / `unpause()` bloquean transferencias y aprobaciones ante incidente.
+  - **EIP-2612 `permit`**: aprobaciones gasless con firma (dominio EIP-712 con `chainId`), con `nonces` anti-replay y `deadline`.
+  - Errores custom (ahorro de gas) y eventos completos (`Transfer`, `Approval`, `Minted`, `Burned`, `MinterSet`, `Paused`...).
+- Para la variante fiat 1:1, el `minter` sería la wallet de conciliación de compliance: `mint(to, amount)` solo contra `depositId` conciliado off-chain, y `redeem(amount)` quema del usuario emitiendo `RedeemRequested` (evento) que el backend paga por transferencia bancaria. (En el contrato actual, la redención fiat se implementaría como `burn` + evento propio en una extensión auditada.)
 - Contrato aparte `ProofOfReserves.sol`: publica raíz Merkle de saldos + hash del último reporte de reservas fiat.
 - Todo esto es un **boceto**: requiere auditoría de seguridad y dictamen legal antes de cualquier despliegue.
 
