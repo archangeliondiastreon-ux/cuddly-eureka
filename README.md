@@ -30,6 +30,7 @@ App **"piloto y copiloto"** para generar ingresos: ads, aporte de cómputo, IA d
 
 | Proyecto | Plataforma | Prioridad |
 | --- | --- | --- |
+| `src/ShellFarming.Api` | **Back end**: API REST (ASP.NET Core) + sirve la landing como sitio estático | 1 (PC/servidor) |
 | `src/ShellFarming.Desktop` | Avalonia (PC) | 1 |
 | `src/ShellFarming.Trader` | CLI: `retirar`, `holdear`, `enviar`, `ad`, `verificar` | 1 (PC) |
 | `src/ShellFarming.Android` | Móvil portrait 48dp + tablet `layout-sw600dp` 56dp | 2 |
@@ -42,6 +43,7 @@ App **"piloto y copiloto"** para generar ingresos: ads, aporte de cómputo, IA d
 git clone https://github.com/archangeliondiastreon-ux/cuddly-eureka
 cd cuddly-eureka
 ./scripts/install.sh        # Linux/macOS  (install.ps1 en Windows)
+dotnet run --project src/ShellFarming.Api      # back end + landing en http://localhost:5000
 dotnet run --project src/ShellFarming.Trader   # CLI
 dotnet run --project src/ShellFarming.Desktop  # escritorio
 ```

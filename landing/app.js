@@ -1,19 +1,38 @@
-// Shell Farming App - landing. Nada de popups: el banner se autocierra a los 5s o con X.
+// Shell Farming App - front end de la landing.
+// Modo API: cuando se sirve desde ShellFarming.Api (mismo origen), habla con el back end.
+// Modo local: en GitHub Pages / archivo suelto usa estado local demo (mismas reglas).
+// Nada de popups: el banner se autocierra a los 5s o con X.
 const $ = (id) => document.getElementById(id);
 const autoExecute = false; // bots/IA: solo tesorería, BSC testnet 97, sin autoejecución
+const USER = "web-user";
+const API = ""; // mismo origen cuando corre la API
+
+async function api(path, body) {
+  try {
+    const r = await fetch(API + "/api/" + path, {
+      method: body ? "POST" : "GET",
+      headers: { "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; } // sin back end: se usa el modo local
+}
+
 // mobile: feedback táctil y llevar el estado a la vista
 const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) { /* sin vibración */ } };
 const showStatus = (id) => { const el = $(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
 
+// ---- estado local (fallback demo) ----
 const state = {
-  user: "web-user",
-  balanceUsd: 0,
+  balanceUsd: 12.5,
   treasuryUsd: 0,
-  withdrawals: [],
+  withdrawals: 0,
   holdings: {},
-  transfers: [],
+  transfers: 0,
   ledger: [],
   adsGranted: 0,
+  remote: false,
 };
 
 const METHODS = ["USDT-TRC20", "USDT-BEP20", "USDT-ERC20", "P2P"];
@@ -22,7 +41,6 @@ const MIN_WITHDRAW = 5, FEE_SHARE = 0.02, MIN_FEE = 0.10;
 const AD_NETWORKS = { TikTokAds: [0.020, 0.020, 0.030], MetaAds: [0.025, 0.025, 0.035] };
 
 function hashNote(s) {
-  // hash encadenado simple (demo local SHA-256 via crypto.subtle es async; aquí, cadena determinista)
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return ("00000000" + (h >>> 0).toString(16)).slice(-8);
@@ -35,14 +53,6 @@ function ledgerAppend(type, amount, note) {
   return entry;
 }
 
-function renderResumen() {
-  $("resumen").querySelector(".body").innerHTML =
-    `<p>Saldo: <b>${state.balanceUsd.toFixed(6)} USD</b> (self-custody, sin KYC)</p>
-     <p>Tesorería: ${state.treasuryUsd.toFixed(6)} USD</p>
-     <p>Retiros: ${state.withdrawals.length} | Holdings: ${Object.keys(state.holdings).length} | Envíos sin costo: ${state.transfers.length}</p>
-     <p>Ledger verificable: <b>${verifyChain()}</b></p>`;
-}
-
 function verifyChain() {
   for (let i = 0; i < state.ledger.length; i++) {
     const e = state.ledger[i];
@@ -52,7 +62,26 @@ function verifyChain() {
   return "OK (" + state.ledger.length + " entradas)";
 }
 
-function renderAds() {
+async function refreshResumen() {
+  const remote = await api("resumen/" + USER);
+  if (remote && !remote.error) {
+    state.remote = true;
+    state.balanceUsd = remote.saldoUsd;
+    state.treasuryUsd = remote.tesoreriaUsd;
+    state.holdings = remote.holdings || {};
+  }
+  renderResumen();
+}
+
+function renderResumen() {
+  $("resumen").querySelector(".body").innerHTML =
+    `<p>Saldo: <b>${state.balanceUsd.toFixed(6)} USD</b> (self-custody, sin KYC) ${state.remote ? "· back end conectado" : "· modo local demo"}</p>
+     <p>Tesorería: ${state.treasuryUsd.toFixed(6)} USD</p>
+     <p>Retiros: ${state.withdrawals} | Holdings: ${Object.keys(state.holdings).length} | Envíos sin costo: ${state.transfers}</p>
+     <p>Ledger verificable: <b>${verifyChain()}</b></p>`;
+}
+
+async function renderAds() {
   const rows = Object.entries(AD_NETWORKS)
     .map(([n, v]) => `<tr><td>${n}</td><td>${v[0].toFixed(3)}</td><td>${v[1].toFixed(3)}</td><td>${v[2].toFixed(3)}</td></tr>`)
     .join("");
@@ -61,11 +90,19 @@ function renderAds() {
      <table><tr><th>Red</th><th>Low</th><th>Medium</th><th>High</th></tr>${rows}</table>
      <button id="btnAdDemo">Ver ad demo (Meta, medium)</button>
      <p class="status" id="adStatus">Ads otorgados: ${state.adsGranted}</p>`;
-  $("btnAdDemo").onclick = () => {
-    const usd = AD_NETWORKS.MetaAds[1];
-    state.balanceUsd += usd;
+  $("btnAdDemo").onclick = async () => {
+    buzz();
+    const remote = await api("ad/grant", { userId: USER, network: "meta", quality: "medium" });
+    let usd;
+    if (remote && remote.ok) {
+      usd = remote.usd;
+      state.balanceUsd = remote.saldoUsd;
+    } else {
+      usd = AD_NETWORKS.MetaAds[1];
+      state.balanceUsd += usd;
+      ledgerAppend("ad", usd, "MetaAds medium -> 100% usuario");
+    }
     state.adsGranted++;
-    ledgerAppend("ad", usd, "MetaAds medium -> 100% usuario");
     $("adStatus").textContent = `+${usd.toFixed(3)} USD (100% tuyo). Ads otorgados: ${state.adsGranted}`;
     renderResumen();
   };
@@ -77,8 +114,12 @@ function renderFirma() {
      <input id="firmaInput" type="text" placeholder="SERIO">
      <button id="btnFirma">Declarar</button>
      <p class="status" id="firmaStatus"></p>`;
-  $("btnFirma").onclick = () => {
-    $("firmaStatus").textContent = $("firmaInput").value.trim() === "SERIO"
+  $("btnFirma").onclick = async () => {
+    buzz();
+    const typed = $("firmaInput").value.trim();
+    const remote = await api("firma", { userId: USER, text: typed });
+    const ok = remote ? remote.ok : typed === "SERIO";
+    $("firmaStatus").textContent = ok
       ? "Declaración gente seria v1.0 OK" : "Falta escribir SERIO";
   };
 }
@@ -95,7 +136,18 @@ function renderArbBar() {
     `<p>Arb Bar: oportunidades entre par SHELL/USDT y SHELL/BTC (solo tesorería, autoExecute = ${autoExecute}).</p><ul><li>SHELL/USDT ↔ SHELL/BTC: spread demo</li><li>Señal cada 5 min, sin ejecución automática</li></ul>`;
 }
 
-function renderChart() {
+async function renderChart() {
+  const remote = await api("chart");
+  if (remote && remote.velas) {
+    const velas = remote.velas.map(v => (v.verde ? "🟢" : "🔴") + Number(v.C).toFixed(2));
+    const zona = remote.fear <= 25 ? "miedo extremo (rojo): zona de COMPRA (solo tesorería)" : remote.fear >= 75 ? "codicia extrema (verde): zona de VENTA" : "neutral";
+    $("chart").querySelector(".body").innerHTML =
+      `<p>Velas SHELL/USDT (${remote.velas.length} períodos, 🟢 verde / 🔴 rojo):</p>
+       <p style="font-family:monospace">${velas.join(" ")}</p>
+       <p>Soporte ${remote.support} · Resistencia ${remote.resistance} · Miedo <b>${remote.fear}/100</b> — ${zona}</p>
+       <p><b>Señal del bot:</b> ${remote.signal}</p>`;
+    return;
+  }
   const pts = Array.from({ length: 12 }, (_, i) => 100 + Math.sin(i / 2) * 3 + (i % 3));
   const velas = pts.map((c, i) => (c >= (i === 0 ? c : pts[i - 1]) ? "🟢" : "🔴") + c.toFixed(2));
   const chg = pts[0] > 0 ? (pts[pts.length - 1] - pts[0]) / pts[0] : 0;
@@ -118,7 +170,7 @@ function renderMotor() {
 
 function renderAi() {
   $("ai").querySelector(".body").innerHTML =
-    `<p>IA de trading (la grulla): skills de tendencia, rango, momentum, reversión y gestión de riesgo. Opera SOLO con tesorería en BSC testnet 97, <code>autoExecute = ${autoExecute}</code>, tope 20% de tesorería por corrida.</p>`;
+    `<p>IA de trading (la grulla): skills de tendencia, rango, momentum, reversión y gestión de riesgo. Opera SOLO con tesorería en BSC testnet 97, <code>autoExecute = ${autoExecute}</code>, tope 20% de tesorería por corrida. Podés conectarla a tu API de Mistral con <code>MISTRAL_API_KEY</code> (ver docs/MISTRAL.md).</p>`;
 }
 
 function renderToken() {
@@ -142,7 +194,14 @@ function renderHub() {
     `<p>Entradas del ecosistema: ads, compute, ai-trading-pool, arb-bar, stake, referidos, desafíos, <b>withdraw-nokyc</b>, <b>send-free</b>, <b>hold-crypto</b>, usdt. <a href="hub.html">Abrir Hub</a></p>`;
 }
 
-function renderLedger() {
+async function renderLedger() {
+  const remote = await api("ledger");
+  if (remote && remote.entries) {
+    $("ledger").querySelector(".body").innerHTML =
+      `<p>Hash-chain SHA-256: <b>${remote.ok ? "OK" : "ROTO"}</b> (${remote.count} entradas)</p>
+       <ol>${remote.entries.slice(-8).map(e => `<li>${e.type} ${e.amountUsd} USD — ${e.note} <code>${e.hash.slice(0, 12)}…</code></li>`).join("")}</ol>`;
+    return;
+  }
   $("ledger").querySelector(".body").innerHTML =
     `<p>Hash-chain (demo local): <b>${verifyChain()}</b></p>
      <ol>${state.ledger.slice(-8).map(e => `<li>${e.type} ${e.amount} USD — ${e.note} <code>${e.hash}</code></li>`).join("")}</ol>`;
@@ -150,14 +209,25 @@ function renderLedger() {
 
 function renderInstall() {
   $("install").querySelector(".body").innerHTML =
-    `<p>Prioridad: PC (Desktop Avalonia + Trader CLI) &gt; móvil (Android, 48dp) &gt; tablet (sw600dp, 56dp) &gt; esta landing.</p>
-     <p>Instalación: ver <code>scripts/install.sh</code> (Linux/macOS) o <code>scripts/install.ps1</code> (Windows).</p>`;
+    `<p>Prioridad: PC (API + Desktop + Trader CLI) &gt; móvil (Android, 48dp) &gt; tablet (sw600dp, 56dp) &gt; esta landing.</p>
+     <p>Back end + landing servidos juntos: <code>dotnet run --project src/ShellFarming.Api</code> (ver docs/INSTALL.md).</p>`;
 }
 
-function onWithdraw() {
+async function onWithdraw() {
+  buzz();
   const gross = parseFloat($("wdAmount").value || "0");
   const method = $("wdMethod").value;
   const addr = $("wdAddress").value.trim();
+  const remote = await api("withdraw", { userId: USER, amountUsd: gross, method, address: addr });
+  if (remote) {
+    $("wdStatus").textContent = (remote.msg || remote.error || "retiro procesado") +
+      (remote.ledgerOk !== undefined ? ` | ledger ${remote.ledgerOk ? "OK" : "ROTO"}` : "");
+    if (remote.ok) { state.balanceUsd = remote.saldoUsd ?? state.balanceUsd; state.withdrawals++; }
+    showStatus("wdStatus");
+    await refreshResumen(); await renderLedger();
+    return;
+  }
+  // fallback local
   if (!METHODS.includes(method)) return ($("wdStatus").textContent = "Método inválido");
   if (!addr) return ($("wdStatus").textContent = "Pon tu dirección destino (self-custody, sin KYC)");
   if (gross < MIN_WITHDRAW) return ($("wdStatus").textContent = `Mínimo ${MIN_WITHDRAW} USD`);
@@ -166,47 +236,64 @@ function onWithdraw() {
   const net = gross - fee;
   state.balanceUsd -= gross;
   state.treasuryUsd += fee;
-  state.withdrawals.push({ gross, fee, net, method, addr });
+  state.withdrawals++;
   ledgerAppend("withdraw-nokyc", gross, `${method} -> ${addr.slice(0, 10)}... fee ${fee.toFixed(6)} a tesorería, ${net.toFixed(6)} (100%) usuario`);
   $("wdStatus").textContent = `OK: retirabas ${net.toFixed(6)} ${method} a tu wallet (sin KYC). Fee ${fee.toFixed(6)} USD a tesorería. Hash ${state.ledger[state.ledger.length - 1].hash}`;
-  buzz(); showStatus("wdStatus");
-  renderResumen(); renderLedger();
+  showStatus("wdStatus");
+  renderResumen(); await renderLedger();
 }
 
-function onHold() {
+async function onHold() {
+  buzz();
   const asset = $("holdAsset").value;
   const amount = parseFloat($("holdAmount").value || "0");
+  const remote = await api("hold", { userId: USER, asset, amount });
+  if (remote) {
+    $("holdStatus").textContent = remote.msg || remote.error || "hold procesado";
+    if (remote.ok && remote.holdings) state.holdings = remote.holdings;
+    showStatus("holdStatus");
+    renderResumen();
+    return;
+  }
   if (!ASSETS.includes(asset)) return ($("holdStatus").textContent = "Asset inválido");
   if (!(amount > 0)) return ($("holdStatus").textContent = "Monto inválido");
   state.holdings[asset] = (state.holdings[asset] || 0) + amount;
   ledgerAppend("hold", amount, `hold ${asset} self-custody sin KYC`);
   $("holdStatus").textContent = `Holdeando ${amount} ${asset} en self-custody (sin KYC). Total ${asset}: ${state.holdings[asset]}`;
-  buzz(); showStatus("holdStatus");
+  showStatus("holdStatus");
   renderResumen();
 }
 
-function onSendFree() {
+async function onSendFree() {
+  buzz();
   const to = $("sendTo").value.trim();
   const asset = $("sendAsset").value;
   const amount = parseFloat($("sendAmount").value || "0");
+  const remote = await api("send", { from: USER, to, asset, amount });
+  if (remote) {
+    $("sendStatus").textContent = remote.msg || remote.error || "envío procesado";
+    if (remote.ok) state.transfers++;
+    showStatus("sendStatus");
+    renderResumen();
+    return;
+  }
   if (!to) return ($("sendStatus").textContent = "Indicá el usuario destino");
   if (!(amount > 0)) return ($("sendStatus").textContent = "Monto inválido");
-  state.transfers.push({ to, asset, amount });
+  state.transfers++;
   ledgerAppend("send-free", amount, `envío SIN COSTO (fee 0) a ${to} en ${asset}`);
   $("sendStatus").textContent = `Enviaste ${amount} ${asset} a ${to} SIN COSTO (fee 0, P2P interno)`;
-  buzz(); showStatus("sendStatus");
+  showStatus("sendStatus");
   renderResumen();
 }
 
-function init() {
+async function init() {
   ledgerAppend("system", 0, "genesis - honestidad primero");
-  // demo: saldo inicial de ganancias propias
-  state.balanceUsd = 12.5;
   ledgerAppend("earn", 12.5, "ganancias propias demo (100% usuario)");
-  $("btnWithdraw").onclick = () => { buzz(); onWithdraw(); };
-  $("btnHold").onclick = () => { buzz(); onHold(); };
-  $("btnSendFree").onclick = () => { buzz(); onSendFree(); };
-  renderResumen(); renderAds(); renderFirma(); renderUsdt(); renderArbBar();
+  $("btnWithdraw").onclick = onWithdraw;
+  $("btnHold").onclick = onHold;
+  $("btnSendFree").onclick = onSendFree;
+  await refreshResumen();
+  renderAds(); renderFirma(); renderUsdt(); renderArbBar();
   renderChart(); renderMotor(); renderAi(); renderToken(); renderPools();
   renderDesafios(); renderHub(); renderLedger(); renderInstall();
   // banner: siempre se autocierra a los 5s o con la X, nunca popups

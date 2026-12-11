@@ -7,7 +7,8 @@ Requisitos: .NET 8 SDK (PC) y, para Android, .NET MAUI/Android workload.
 ```bash
 git clone <repo-url> shell-farming-app
 cd shell-farming-app
-./scripts/install.sh        # restaura y compila Core + Trader + Desktop
+./scripts/install.sh        # restaura y compila Core + Api + Trader + Desktop
+dotnet run --project src/ShellFarming.Api      # BACK END + landing servidos juntos (http://localhost:5000)
 dotnet run --project src/ShellFarming.Trader   # CLI
 dotnet run --project src/ShellFarming.Desktop  # app de escritorio (PC)
 ```

@@ -18,6 +18,7 @@ shell-farming-app/
 │   │   ├── Token/ YieldFarming/ Referral/ Community/ Challenges/ MultiUser/
 │   │   ├── Dashboard/ Gamification/ ListingHub/ Captcha/ Meta/ Motor/
 │   │   └── Services/ShellFarmingService.cs  # orquestador piloto y copiloto
+│   ├── ShellFarming.Api/      # BACK END: ASP.NET Core minimal API + sirve la landing (wwwroot=/landing)
 │   ├── ShellFarming.Desktop/  # Avalonia (PC, prioridad 1)
 │   ├── ShellFarming.Android/  # móvil 48dp + tablet sw600dp 56dp
 │   └── ShellFarming.Trader/   # CLI: retirar / holdear / enviar / ad / verificar...
