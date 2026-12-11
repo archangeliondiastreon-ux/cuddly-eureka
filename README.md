@@ -65,7 +65,7 @@ API de Mistral (opcional, para la IA): ver [docs/MISTRAL.md](docs/MISTRAL.md). L
 
 ## Docs
 
-- [INSTALL](docs/INSTALL.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [LEGAL](docs/LEGAL.md) · [USDT](docs/USDT.md) · [MISTRAL](docs/MISTRAL.md) · [HOSTING](docs/HOSTING.md)
+- [INSTALL](docs/INSTALL.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [LEGAL](docs/LEGAL.md) · [USDT](docs/USDT.md) · [MISTRAL](docs/MISTRAL.md) · [HOSTING](docs/HOSTING.md) · [OLLAMA](docs/OLLAMA.md) · [DEPLOY](docs/DEPLOY.md)
 - [ESTANDARTE.md](ESTANDARTE.md) · [AGENTS.md](AGENTS.md)
 
 ## Licencia

@@ -69,7 +69,7 @@ public class ShellFarmingService
         Campaigns = new AdCampaignService(Agreements, Wallet);
         Compute = new ComputeContributionService();
         Bots = new TradingBotService();
-        Ai = new AITradingService();
+        Ai = new AITradingService(new MistralAiService(), new OllamaAiService());
         Token = new ShellTokenService();
         Yield = new YieldService();
         Referrals = new ReferralService();
