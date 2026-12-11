@@ -97,8 +97,15 @@ function renderArbBar() {
 
 function renderChart() {
   const pts = Array.from({ length: 12 }, (_, i) => 100 + Math.sin(i / 2) * 3 + (i % 3));
+  const velas = pts.map((c, i) => (c >= (i === 0 ? c : pts[i - 1]) ? "🟢" : "🔴") + c.toFixed(2));
+  const chg = pts[0] > 0 ? (pts[pts.length - 1] - pts[0]) / pts[0] : 0;
+  const fear = Math.max(0, Math.min(100, Math.round(50 + chg * 1000)));
+  const zona = fear <= 25 ? "miedo extremo (rojo): zona de COMPRA (solo tesorería)" : fear >= 75 ? "codicia extrema (verde): zona de VENTA" : "neutral";
   $("chart").querySelector(".body").innerHTML =
-    `<p>Velas demo SHELL/USDT (12 períodos):</p><p style="font-family:monospace">${pts.map(p => p.toFixed(2)).join(" | ")}</p>`;
+    `<p>Velas SHELL/USDT (12 períodos, 🟢 verde / 🔴 rojo):</p>
+     <p style="font-family:monospace">${velas.join(" ")}</p>
+     <p>Medidor de miedo: <b>${fear}/100</b> — ${zona}</p>
+     <p>Regla del bot: si hay rojo y el precio cerca del soporte, señal de compra; vender después hacia la resistencia. Siempre con confirmación manual (autoExecute = ${autoExecute}, solo tesorería, BSC testnet 97).</p>`;
 }
 
 function renderMotor() {
