@@ -1,6 +1,9 @@
 // Shell Farming App - landing. Nada de popups: el banner se autocierra a los 5s o con X.
 const $ = (id) => document.getElementById(id);
 const autoExecute = false; // bots/IA: solo tesorería, BSC testnet 97, sin autoejecución
+// mobile: feedback táctil y llevar el estado a la vista
+const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) { /* sin vibración */ } };
+const showStatus = (id) => { const el = $(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
 
 const state = {
   user: "web-user",
@@ -159,6 +162,7 @@ function onWithdraw() {
   state.withdrawals.push({ gross, fee, net, method, addr });
   ledgerAppend("withdraw-nokyc", gross, `${method} -> ${addr.slice(0, 10)}... fee ${fee.toFixed(6)} a tesorería, ${net.toFixed(6)} (100%) usuario`);
   $("wdStatus").textContent = `OK: retirabas ${net.toFixed(6)} ${method} a tu wallet (sin KYC). Fee ${fee.toFixed(6)} USD a tesorería. Hash ${state.ledger[state.ledger.length - 1].hash}`;
+  buzz(); showStatus("wdStatus");
   renderResumen(); renderLedger();
 }
 
@@ -170,6 +174,7 @@ function onHold() {
   state.holdings[asset] = (state.holdings[asset] || 0) + amount;
   ledgerAppend("hold", amount, `hold ${asset} self-custody sin KYC`);
   $("holdStatus").textContent = `Holdeando ${amount} ${asset} en self-custody (sin KYC). Total ${asset}: ${state.holdings[asset]}`;
+  buzz(); showStatus("holdStatus");
   renderResumen();
 }
 
@@ -182,6 +187,7 @@ function onSendFree() {
   state.transfers.push({ to, asset, amount });
   ledgerAppend("send-free", amount, `envío SIN COSTO (fee 0) a ${to} en ${asset}`);
   $("sendStatus").textContent = `Enviaste ${amount} ${asset} a ${to} SIN COSTO (fee 0, P2P interno)`;
+  buzz(); showStatus("sendStatus");
   renderResumen();
 }
 
@@ -190,9 +196,9 @@ function init() {
   // demo: saldo inicial de ganancias propias
   state.balanceUsd = 12.5;
   ledgerAppend("earn", 12.5, "ganancias propias demo (100% usuario)");
-  $("btnWithdraw").onclick = onWithdraw;
-  $("btnHold").onclick = onHold;
-  $("btnSendFree").onclick = onSendFree;
+  $("btnWithdraw").onclick = () => { buzz(); onWithdraw(); };
+  $("btnHold").onclick = () => { buzz(); onHold(); };
+  $("btnSendFree").onclick = () => { buzz(); onSendFree(); };
   renderResumen(); renderAds(); renderFirma(); renderUsdt(); renderArbBar();
   renderChart(); renderMotor(); renderAi(); renderToken(); renderPools();
   renderDesafios(); renderHub(); renderLedger(); renderInstall();
