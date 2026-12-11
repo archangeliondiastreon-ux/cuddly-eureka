@@ -31,7 +31,8 @@ App **"piloto y copiloto"** para generar ingresos: ads, aporte de cómputo, IA d
 | Proyecto | Plataforma | Prioridad |
 | --- | --- | --- |
 | `src/ShellFarming.Api` | **Back end**: API REST (ASP.NET Core) + sirve la landing como sitio estático | 1 (PC/servidor) |
-| `src/ShellFarming.Win` | **Windows nativa con WinForms (SIN Avalonia)** | 1 |
+| `desktop/` | **Cliente de escritorio en Python (Tkinter, sin Avalonia)** que habla con la API | 1 |
+| `src/ShellFarming.Win` | Windows nativa con WinForms (SIN Avalonia) | 1 |
 | `src/ShellFarming.Desktop` | Avalonia multiplataforma (opcional, se quedó por si la querés) | 2 |
 | `src/ShellFarming.Trader` | CLI: `retirar`, `holdear`, `enviar`, `ad`, `verificar` | 1 (PC) |
 | `src/ShellFarming.Android` | Móvil portrait 48dp + tablet `layout-sw600dp` 56dp | 2 |
@@ -48,6 +49,7 @@ dotnet run --project src/ShellFarming.Api      # back end + landing en http://lo
 dotnet test src/ShellFarming.Tests             # tests de las reglas de oro
 dotnet run --project src/ShellFarming.Trader   # CLI
 dotnet run --project src/ShellFarming.Win      # app Windows nativa (WinForms, sin Avalonia)
+python desktop/shellfarming_desktop.py         # cliente de escritorio en Python (Tkinter) -> API
 ```
 
 Sin compilar nada, usá la landing desde el celular: `landing/index.html` (agregala a la pantalla de inicio).

@@ -11,6 +11,7 @@ cd shell-farming-app
 dotnet run --project src/ShellFarming.Api      # BACK END + landing servidos juntos (http://localhost:5000)
 dotnet run --project src/ShellFarming.Trader   # CLI
 dotnet run --project src/ShellFarming.Win      # app Windows nativa (WinForms, sin Avalonia)
+python desktop/shellfarming_desktop.py         # cliente escritorio en Python (Tkinter), sin Avalonia
 ```
 
 ## Windows (PowerShell)

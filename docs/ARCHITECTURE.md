@@ -20,6 +20,7 @@ shell-farming-app/
 │   │   └── Services/ShellFarmingService.cs  # orquestador piloto y copiloto
 │   ├── ShellFarming.Api/      # BACK END: ASP.NET Core minimal API + sirve la landing (wwwroot=/landing)
 │   ├── ShellFarming.Win/      # Windows NATIVA con WinForms, SIN Avalonia (prioridad 1 en Windows)
+│   ├── desktop/               # cliente de escritorio en PYTHON (Tkinter, sin Avalonia) que llama a la API
 │   ├── ShellFarming.Desktop/  # Avalonia multiplataforma (opcional)
 │   ├── ShellFarming.Android/  # móvil 48dp + tablet sw600dp 56dp
 │   └── ShellFarming.Trader/   # CLI: retirar / holdear / enviar / ad / verificar...
