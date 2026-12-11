@@ -116,7 +116,7 @@ app.MapPost("/api/firma", (FirmaRequest req, ShellFarmingService svc) =>
 
 // Chart: velas verde/rojo, soportes/resistencias, medidor de miedo y senal buy-the-dip.
 // SOLO tesoreria, testnet 97, autoExecute = false.
-app.MapGet("/api/chart", (ShellFarmingService svc) =>
+app.MapGet("/api/chart", async (ShellFarmingService svc) =>
 {
     try
     {
@@ -124,10 +124,13 @@ app.MapGet("/api/chart", (ShellFarmingService svc) =>
         var (support, resistance) = svc.Chart.Levels(candles);
         var fear = svc.Chart.FearGreed(candles);
         var signal = svc.Bots.BuyTheDipSignal(candles, svc.Chart);
+        // Señal de la grulla con IA (Mistral si hay key, si no Ollama local, si no local)
+        var aiSignal = await svc.Ai.SignalAsync("SHELL/USDT",
+            $"fear={fear}/100 soporte={support} resistencia={resistance} velas={candles.Count}");
         return Results.Ok(new
         {
             velas = candles.Select(c => new { c.At, c.O, c.H, c.L, c.C, verde = c.C >= c.O }),
-            support, resistance, fear, signal,
+            support, resistance, fear, signal, aiSignal,
             autoExecute = TradingBotService.autoExecute,
             chainId = TradingBotService.BscTestnetChainId
         });

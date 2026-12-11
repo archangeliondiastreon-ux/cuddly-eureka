@@ -44,6 +44,7 @@ git clone https://github.com/archangeliondiastreon-ux/cuddly-eureka
 cd cuddly-eureka
 ./scripts/install.sh        # Linux/macOS  (install.ps1 en Windows)
 dotnet run --project src/ShellFarming.Api      # back end + landing en http://localhost:5000
+dotnet test src/ShellFarming.Tests             # tests de las reglas de oro
 dotnet run --project src/ShellFarming.Trader   # CLI
 dotnet run --project src/ShellFarming.Desktop  # escritorio
 ```
