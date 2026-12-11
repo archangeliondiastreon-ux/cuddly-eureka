@@ -46,8 +46,8 @@ dotnet run --project src/ShellFarming.Trader   # CLI
 dotnet run --project src/ShellFarming.Desktop  # escritorio
 ```
 
-Sin compilar nada, usá la landing desde el celular:
-`landing/index.html` (agregala a la pantalla de inicio) o servila con cualquier hosting estático.
+Sin compilar nada, usá la landing desde el celular: `landing/index.html` (agregala a la pantalla de inicio).
+Para hostearla gratis con URL propia, ver [docs/HOSTING.md](docs/HOSTING.md) (GitHub Pages en 30 segundos).
 
 API de Mistral (opcional, para la IA): ver [docs/MISTRAL.md](docs/MISTRAL.md). La key va solo en la variable de entorno `MISTRAL_API_KEY`.
 
@@ -63,7 +63,7 @@ API de Mistral (opcional, para la IA): ver [docs/MISTRAL.md](docs/MISTRAL.md). L
 
 ## Docs
 
-- [INSTALL](docs/INSTALL.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [LEGAL](docs/LEGAL.md) · [USDT](docs/USDT.md) · [MISTRAL](docs/MISTRAL.md)
+- [INSTALL](docs/INSTALL.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [LEGAL](docs/LEGAL.md) · [USDT](docs/USDT.md) · [MISTRAL](docs/MISTRAL.md) · [HOSTING](docs/HOSTING.md)
 - [ESTANDARTE.md](ESTANDARTE.md) · [AGENTS.md](AGENTS.md)
 
 ## Licencia
