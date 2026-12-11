@@ -1,0 +1,39 @@
+# Shell Farming App - API + Ollama local con un solo comando.
+# Uso en server:  docker compose up -d --build
+# La landing se sirve desde la API en http://localhost:5000 (o tu dominio con Caddy).
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: shellfarming-ollama
+    # En server público cambiá a "127.0.0.1:11434:11434" para no exponer Ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    # GPU NVIDIA opcional (comentar si no hay GPU):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: src/ShellFarming.Api/Dockerfile
+    container_name: shellfarming-api
+    environment:
+      - OLLAMA_ENDPOINT=http://ollama:11434
+      - OLLAMA_MODEL=llama3.2
+      # - MISTRAL_API_KEY=ponela acá o en un .env, NUNCA en el repo
+    ports:
+      - "5000:8080"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama-data:

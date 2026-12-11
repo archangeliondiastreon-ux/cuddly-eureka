@@ -4,6 +4,22 @@ Esquema recomendado: un VPS chico corriendo `ShellFarming.Api` + Ollama local,
 con HTTPS gratis vía Caddy. El front (landing) puede servirse desde la misma API
 (o seguir en GitHub Pages apuntando a la API por CORS).
 
+## 0. Opción rápida: Docker Compose (API + Ollama con un comando)
+
+El repo incluye `docker-compose.yml` y `src/ShellFarming.Api/Dockerfile`:
+
+```bash
+git clone https://github.com/archangeliondiastreon-ux/cuddly-eureka
+cd cuddly-eureka
+docker compose up -d --build
+# la primera vez baja el modelo solo: docker compose exec ollama ollama pull llama3.2
+```
+
+- API + landing en `http://localhost:5000` (en server: `http://TU_IP:5000` o tu dominio).
+- Ollama adentro de la red de compose (`http://ollama:11434`), no expuesto salvo que lo pidas.
+- En server público, cambiá el puerto de Ollama a `127.0.0.1:11434:11434`.
+- Variables sensibles (ej. `MISTRAL_API_KEY`) van en un `.env` junto al compose, nunca en el repo.
+
 ## 1. Elegir server
 
 Cualquier VPS Linux de 2 vCPU / 4 GB RAM anda (ej. Hetzner CX22, DigitalOcean,
