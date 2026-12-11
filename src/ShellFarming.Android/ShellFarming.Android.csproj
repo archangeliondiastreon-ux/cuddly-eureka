@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
+    <ApplicationId>com.shellfarming.app</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ShellFarming.Core\ShellFarming.Core.csproj" />
+  </ItemGroup>
+</Project>

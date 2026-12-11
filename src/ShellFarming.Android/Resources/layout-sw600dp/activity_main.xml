@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="56dp">
+  <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:id="@+id/txtTitle" android:textSize="28sp" android:textStyle="bold" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/txtEstandarte" android:textSize="14sp" android:layout_marginBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/txtBalance" android:textSize="18sp" android:layout_marginBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <Button android:id="@+id/btnAds" android:text="Ver ad (100% tuyo)" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+      <Button android:id="@+id/btnFirma" android:text="Declaracion v1.0" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+      <Button android:id="@+id/btnResumen" android:text="Resumen" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:id="@+id/txtAds" android:layout_marginBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/txtOut" android:layout_marginBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="Retiro privado SIN KYC (min 5 USD, fee 2% min 0.10 a tesoreria, resto 100% vos)" android:layout_marginTop="8dp" android:textSize="16sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <EditText android:id="@+id/edtAmount" android:hint="Monto USD" android:inputType="numberDecimal" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+      <Spinner android:id="@+id/spnMethod" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <EditText android:id="@+id/edtAddress" android:hint="Direccion destino (0x...)" android:inputType="text" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <Button android:id="@+id/btnWithdraw" android:text="Retirar (sin KYC)" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/txtWithdraw" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="Holdear crypto (self-custody, sin KYC)" android:layout_marginTop="20dp" android:textSize="16sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <Spinner android:id="@+id/spnAsset" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+      <EditText android:id="@+id/edtHoldAmount" android:hint="Monto" android:inputType="numberDecimal" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <Button android:id="@+id/btnHold" android:text="Holdear" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/txtHold" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="Enviar SIN COSTO a otro usuario (P2P interno, fee 0)" android:layout_marginTop="20dp" android:textSize="16sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <EditText android:id="@+id/edtSendTo" android:hint="Usuario destino" android:inputType="text" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <EditText android:id="@+id/edtSendAmount" android:hint="Monto" android:inputType="numberDecimal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <Button android:id="@+id/btnSendFree" android:text="Enviar sin costo" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/txtSend" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  </LinearLayout>
+</ScrollView>

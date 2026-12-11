@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ShellFarming.Desktop.MainWindow"
+        Title="Shell Farming App" Width="720" Height="760">
+  <ScrollViewer Padding="24">
+    <StackPanel Spacing="8">
+      <TextBlock Text="Shell Farming App - piloto y copiloto" FontSize="20" FontWeight="Bold" />
+      <TextBlock x:Name="TxtBalance" Text="0 USD" />
+      <Button x:Name="BtnAds" Content="Ver ad (100% tuyo)" />
+      <TextBlock x:Name="TxtAds" />
+      <Button x:Name="BtnFirma" Content="Declaracion gente seria v1.0 (SERIO)" />
+      <TextBlock x:Name="TxtFirma" />
+      <Button x:Name="BtnResumen" Content="Resumen" />
+      <TextBlock x:Name="TxtResumen" TextWrapping="Wrap" />
+      <TextBlock Text="Retiro privado SIN KYC (min 5 USD, fee 2% min 0.10 a tesoreria, resto 100% vos)" FontWeight="Bold" Margin="0,12,0,0" />
+      <TextBox x:Name="WithdrawAmount" Watermark="Monto USD" />
+      <ComboBox x:Name="WithdrawMethod" />
+      <TextBox x:Name="WithdrawAddress" Watermark="Direccion destino (0x...)" />
+      <Button x:Name="BtnWithdraw" Content="Retirar (sin KYC)" />
+      <TextBlock x:Name="WithdrawStatus" TextWrapping="Wrap" />
+      <TextBlock Text="Holdear crypto (self-custody, sin KYC)" FontWeight="Bold" Margin="0,12,0,0" />
+      <ComboBox x:Name="HoldAsset" />
+      <TextBox x:Name="HoldAmount" Watermark="Monto (ej 0.001 BTC)" />
+      <Button x:Name="BtnHold" Content="Holdear" />
+      <TextBlock x:Name="HoldStatus" TextWrapping="Wrap" />
+      <TextBlock Text="Enviar SIN COSTO a otro usuario (P2P interno, fee 0)" FontWeight="Bold" Margin="0,12,0,0" />
+      <TextBox x:Name="SendTo" Watermark="Usuario destino" />
+      <ComboBox x:Name="SendAsset" />
+      <TextBox x:Name="SendAmount" Watermark="Monto" />
+      <Button x:Name="BtnSendFree" Content="Enviar sin costo" />
+      <TextBlock x:Name="SendStatus" TextWrapping="Wrap" />
+      <TextBlock x:Name="TxtOut" TextWrapping="Wrap" />
+    </StackPanel>
+  </ScrollViewer>
+</Window>
