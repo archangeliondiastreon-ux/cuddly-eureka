@@ -19,7 +19,8 @@ shell-farming-app/
 │   │   ├── Dashboard/ Gamification/ ListingHub/ Captcha/ Meta/ Motor/
 │   │   └── Services/ShellFarmingService.cs  # orquestador piloto y copiloto
 │   ├── ShellFarming.Api/      # BACK END: ASP.NET Core minimal API + sirve la landing (wwwroot=/landing)
-│   ├── ShellFarming.Desktop/  # Avalonia (PC, prioridad 1)
+│   ├── ShellFarming.Win/      # Windows NATIVA con WinForms, SIN Avalonia (prioridad 1 en Windows)
+│   ├── ShellFarming.Desktop/  # Avalonia multiplataforma (opcional)
 │   ├── ShellFarming.Android/  # móvil 48dp + tablet sw600dp 56dp
 │   └── ShellFarming.Trader/   # CLI: retirar / holdear / enviar / ad / verificar...
 ├── landing/                   # index.html + hub.html + style.css (1/2/3 columnas) + app.js + hub.js
@@ -29,7 +30,7 @@ shell-farming-app/
 
 ## Prioridad de plataformas
 
-PC (Desktop Avalonia + Trader CLI) > móvil (Android portrait, 48dp) > tablet (layout-sw600dp, 56dp) > landing responsive.
+PC (WinForms sin Avalonia + Trader CLI) > móvil (Android portrait, 48dp) > tablet (layout-sw600dp, 56dp) > landing responsive.
 
 ## Reglas inquebrantables
 

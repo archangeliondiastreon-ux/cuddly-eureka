@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ShellFarming.Win</RootNamespace>
+    <AssemblyName>ShellFarming.Win</AssemblyName>
+    <!-- App de Windows NATIVA sin Avalonia: solo WinForms -->
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ShellFarming.Core\ShellFarming.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -209,7 +209,7 @@ async function renderLedger() {
 
 function renderInstall() {
   $("install").querySelector(".body").innerHTML =
-    `<p>Prioridad: PC (API + Desktop + Trader CLI) &gt; móvil (Android, 48dp) &gt; tablet (sw600dp, 56dp) &gt; esta landing.</p>
+    `<p>Prioridad: PC (API + WinForms sin Avalonia + Trader CLI) &gt; móvil (Android, 48dp) &gt; tablet (sw600dp, 56dp) &gt; esta landing.</p>
      <p>Back end + landing servidos juntos: <code>dotnet run --project src/ShellFarming.Api</code> (ver docs/INSTALL.md).</p>`;
 }
 

@@ -31,7 +31,8 @@ App **"piloto y copiloto"** para generar ingresos: ads, aporte de cómputo, IA d
 | Proyecto | Plataforma | Prioridad |
 | --- | --- | --- |
 | `src/ShellFarming.Api` | **Back end**: API REST (ASP.NET Core) + sirve la landing como sitio estático | 1 (PC/servidor) |
-| `src/ShellFarming.Desktop` | Avalonia (PC) | 1 |
+| `src/ShellFarming.Win` | **Windows nativa con WinForms (SIN Avalonia)** | 1 |
+| `src/ShellFarming.Desktop` | Avalonia multiplataforma (opcional, se quedó por si la querés) | 2 |
 | `src/ShellFarming.Trader` | CLI: `retirar`, `holdear`, `enviar`, `ad`, `verificar` | 1 (PC) |
 | `src/ShellFarming.Android` | Móvil portrait 48dp + tablet `layout-sw600dp` 56dp | 2 |
 | `landing/` | Web responsive 1/2/3 columnas, instalable como PWA | 3 |
@@ -46,7 +47,7 @@ cd cuddly-eureka
 dotnet run --project src/ShellFarming.Api      # back end + landing en http://localhost:5000
 dotnet test src/ShellFarming.Tests             # tests de las reglas de oro
 dotnet run --project src/ShellFarming.Trader   # CLI
-dotnet run --project src/ShellFarming.Desktop  # escritorio
+dotnet run --project src/ShellFarming.Win      # app Windows nativa (WinForms, sin Avalonia)
 ```
 
 Sin compilar nada, usá la landing desde el celular: `landing/index.html` (agregala a la pantalla de inicio).
